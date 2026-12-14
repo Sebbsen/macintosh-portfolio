@@ -7,6 +7,8 @@
     box-shadow: 1px 1px 0 0 $border-color;
 
     &__header {
+        cursor: move;
+        touch-action: none;
         display: flex;
         position: relative;
         justify-content: space-between;
@@ -41,12 +43,19 @@
         overflow: hidden;
         text-overflow: ellipsis;
         
-        &:not([contenteditable=true]) {
+        &:not(input) {
             pointer-events: none;
         }
     }
 
+    input.window-frame__title {
+        border: 0;
+        text-align: center;
+        font-family: $font-headline;
+    }
+
     &__btn {
+        cursor: pointer;
         width: 11px;
         height: 11px;
         background-color: white;

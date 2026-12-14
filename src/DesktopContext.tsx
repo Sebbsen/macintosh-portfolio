@@ -1,8 +1,8 @@
 import { createContext, ReactNode, useContext, useState } from 'react'
 import type { Project } from './portfolio'
 
-type WindowType = 'home' | 'note' | 'about' | 'work'
-type DesktopWindow = {
+type WindowType = 'help' | 'home' | 'note' | 'about' | 'work'
+export type DesktopWindow = {
   id: number
   type: WindowType
   title: string
@@ -10,6 +10,7 @@ type DesktopWindow = {
   defaultPosition: { x: number, y: number }
   width: string
   height?: string
+  maximized?: boolean
   project?: Project
 }
 
@@ -44,6 +45,7 @@ function useWindows() {
       const offset = (stack.length % 8) * 12
       const defaults = {
         home,
+        help: { title: 'Help', width: '325px', defaultPosition: { x: 82, y: 45 } },
         work: { title: 'Portfolio', width: '460px', height: '294px', defaultPosition: { x: 17, y: 12 } },
         about: { title: 'About Me', width: '375px', defaultPosition: { x: 38, y: 26 } },
         note: { title: 'My Note', width: '190px', height: '145px', content: '', defaultPosition: { x: 30 + offset, y: 18 + offset } },
@@ -62,12 +64,16 @@ function useWindows() {
     }
   }
 
+  function toggleMaximize(id: number) {
+    setWindows(stack => stack.map(w => w.id === id ? { ...w, maximized: !w.maximized } : w))
+  }
+
   function changeWindowValue(id: number, key: 'title' | 'content', value: string) {
     setWindows(stack => stack.map(w => w.id === id ? { ...w, [key]: value } : w))
   }
 
   return { windowsState, activeWindow, handleActiveWindow, handleCloseWindow, addWindow, openWindow,
-    changeWindowValue, resetDesktop: () => setWindows(initialWindows()) }
+    changeWindowValue, toggleMaximize, resetDesktop: () => setWindows([{ ...initialWindows()[0], id: nextId++ }]) }
 }
 
 const DesktopContext = createContext<ReturnType<typeof useWindows> | null>(null)

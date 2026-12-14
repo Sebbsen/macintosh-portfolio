@@ -1,92 +1,73 @@
-import { projects, basche } from '@/portfolio';
-
+import { useEffect, useRef, useState } from 'react'
+import { projects, basche } from '../../portfolio'
+import { useDesktopContext } from '../../DesktopContext'
+import helpIcon from '../../icons/help-icon.svg'
+import logo from '../../icons/apple-logo.svg'
+import { NavDropdownItem, MenuItem } from './NavDropdownItem/NavDropdownItem'
 import './Nav.scss'
 
-import { useDesktopContext } from "../../DesktopContext";
-import helpIcon from '@/icons/help-icon.svg';
-import helpWhiteIcon from '@/icons/help-white-icon.svg';
-import systemIcon from '@/icons/system-icon.svg';
-import systemWhiteIcon from '@/icons/system-white-icon.svg';
-import note from '@/icons/note-icon.svg';
-import noteWhite from '@/icons/note-white-icon.svg';
-import game from '@/icons/game-icon.svg';
-import gameWhite from '@/icons/game-white-icon.svg';
-import threeD from '@/icons/3d-icon.svg';
-import threeDWhite from '@/icons/3d-white-icon.svg';
-import { NavDropdownItem } from "./NavDropdownItem/NavDropdownItem";
+type NavProps = { focus: boolean, toggleFocus: () => void }
 
-type NavProps = {
-    focus: boolean
-    toggleFocus: () => void
+export function Nav({ focus, toggleFocus }: NavProps) {
+  const { activeWindow, windowsState, addWindow, openWindow, handleActiveWindow,
+    handleCloseWindow, resetDesktop, toggleMaximize } = useDesktopContext()
+  const [menu, setMenu] = useState('')
+  const bar = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    function dismiss(event: PointerEvent) {
+      if (!bar.current?.contains(event.target as Node)) setMenu('')
+    }
+    document.addEventListener('pointerdown', dismiss)
+    return () => document.removeEventListener('pointerdown', dismiss)
+  }, [])
+
+  const menus: Record<string, MenuItem[]> = {
+    Apple: [
+      { text: 'Home', action: () => openWindow('home') },
+      { text: 'About Me', action: () => openWindow('about') },
+      { text: 'Using this Mac', action: () => openWindow('help') },
+    ],
+    File: [
+      { text: 'New Note', action: () => addWindow('note') },
+      { text: 'Close Window', disabled: !activeWindow, action: () => handleCloseWindow(activeWindow.id) },
+    ],
+    Window: [
+      { text: activeWindow?.maximized ? 'Restore' : 'Maximize', disabled: !activeWindow,
+        action: () => toggleMaximize(activeWindow.id) },
+      { text: 'Reset Desktop', action: () => {
+        if (!windowsState.some(w => w.type === 'note') || window.confirm('Reset desktop and discard notes?')) resetDesktop()
+      } },
+      ...windowsState.map(w => ({
+        text: (w === activeWindow ? '✓ ' : '') + (w.title || 'Untitled'),
+        action: () => handleActiveWindow(w.id),
+      })),
+    ],
+    Portfolio: [
+      { text: 'All work', action: () => openWindow('work') },
+      ...projects.map(project => ({ text: project.name, action: () => openWindow('work', project) })),
+      { text: basche.name + ' ↗', action: () => window.open(basche.url, '_blank', 'noopener,noreferrer') },
+    ],
+  }
+
+  return <nav className="nav headline" ref={bar} aria-label="Mac menu"
+    onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu('') }}>
+    <div className="nav__section">
+      {Object.entries(menus).map(([name, list]) =>
+        <NavDropdownItem key={name} title={name} list={list} menu={menu} setMenu={setMenu}>
+          {name === 'Apple' ? <img src={logo} alt="Apple" /> : name}
+        </NavDropdownItem>
+      )}
+    </div>
+    <div className="nav__section">
+      <button className="button nav__item focus-toggle" aria-pressed={focus}
+        onFocus={() => setMenu('')} onClick={toggleFocus}>
+        {focus ? 'Exit focus' : 'Focus'}
+      </button>
+      <button className="button nav__item" aria-label="Help" onFocus={() => setMenu('')}
+        onClick={() => openWindow('help')}>
+        <img src={helpIcon} alt="" />
+      </button>
+    </div>
+  </nav>
 }
-
-export const Nav = ({ focus, toggleFocus }: NavProps) => {
-    const {activeWindow, addWindow, openWindow, handleCloseWindow, resetDesktop} = useDesktopContext();
-    const activeWindowId = activeWindow?.id
-
-    return (
-        <nav className="nav headline">
-            <div className="nav__section">
-                <NavDropdownItem 
-                    title="Logo" 
-                    list={[
-                        {icon: undefined, text: 'About Me', action: () => openWindow('about'), active: true},
-                        {icon: undefined, text: '---', active: true},
-                        {icon: {normal: note, white: noteWhite}, text: 'Note', action: () => openWindow('note'), active: true},
-                        {icon: {normal: threeD, white: threeDWhite}, text: 'Future Shit', active: false},
-                        {icon: {normal: game, white: gameWhite}, text: 'Game', active: false},
-                    ]}
-                />
-                <NavDropdownItem 
-                    title="File" 
-                    list={[
-                        {icon: undefined, text: 'Add Note', action: () => addWindow('note'), active: true},
-                        {icon: undefined, text: 'Delete Note', action: () => handleCloseWindow(activeWindowId), active: activeWindow?.type === 'note'},
-                        {icon: undefined, text: 'Copy Note', active: false},
-                        {icon: undefined, text: '---', active: true},
-                        {icon: undefined, text: 'Print', active: false},
-                    ]}
-                />
-                <NavDropdownItem 
-                    title="Edit" 
-                    list={[
-                        {icon: undefined, text: 'Reset Desktop', action: () => resetDesktop(), active: true},
-                        {icon: undefined, text: 'Select All', active: false},
-                    ]}
-                />
-                <NavDropdownItem 
-                    title="View" 
-                    list={[
-                        {icon: undefined, text: 'Close Window', action: () => handleCloseWindow(activeWindowId), active: true},
-                        {icon: undefined, text: 'Maximize', active: false},
-                    ]}
-                />
-                <NavDropdownItem 
-                    title="Portfolio" 
-                    list={[
-                        {icon: undefined, text: 'All work', action: () => openWindow('work'), active: true},
-                        {icon: undefined, text: '---', active: true},
-                        ...projects.map(project => ({
-                            icon: undefined, text: project.name, action: () => openWindow('work', project), active: true,
-                        })),
-                        {icon: undefined, text: basche.name + ' ↗', action: () => window.open(basche.url, '_blank', 'noopener,noreferrer'), active: true},
-                    ]}
-                />
-            </div>
-            <div className="nav__section nav__section--right">
-                <button className="button nav__item focus-toggle" aria-pressed={focus} onClick={toggleFocus}>
-                    {focus ? 'Exit focus' : 'Focus'}
-                </button>
-                <button className="nav__item nav__item--icon button">
-                    <img src={helpIcon} className="inactive" alt="help icon" />
-                    <img src={helpWhiteIcon} className="active" alt="help icon" />
-                </button>
-                <button className="nav__item nav__item--icon button">
-                    <img src={systemIcon} className="inactive" alt="system icon" />
-                    <img src={systemWhiteIcon} className="active" alt="system icon" />
-                </button>
-            </div>
-        </nav>
-    )
-}
-

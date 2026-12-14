@@ -1,55 +1,54 @@
-import { useEffect, useState } from "react";
-import logo from '@/icons/apple-logo.svg';
-import logoWhite from '@/icons/apple-white-logo.svg';
+import { ReactNode, useRef } from 'react'
 import './NavDropdownItem.scss'
 
-type NavDropdownItemProps = {
-    title: string,
-    list: {icon: {normal: string, white: string, } | undefined, text: string, action?: ()=>void, active: boolean}[],
+export type MenuItem = { text: string, action: () => void, disabled?: boolean }
+type Props = {
+  title: string
+  list: MenuItem[]
+  menu: string
+  setMenu: (name: string) => void
+  children: ReactNode
 }
 
-export const NavDropdownItem = ({ title, list }: NavDropdownItemProps) => {
+export function NavDropdownItem({ title, list, menu, setMenu, children }: Props) {
+  const trigger = useRef<HTMLButtonElement>(null)
+  const dropdown = useRef<HTMLDivElement>(null)
+  const open = menu === title
 
-    const [varName, setVarName] = useState('defaultValue');
-    
-    
-    useEffect(() => {
-        //do smth when prop changed
-    }, [title])
+  function close() {
+    setMenu('')
+    trigger.current?.focus({ preventScroll: true })
+  }
 
+  function move(direction: number) {
+    const items = Array.from(dropdown.current?.querySelectorAll<HTMLButtonElement>('button:enabled') || [])
+    const index = items.findIndex(item => item === document.activeElement)
+    const start = index < 0 && direction < 0 ? 0 : index
+    items[(start + direction + items.length) % items.length]?.focus()
+  }
 
-    return (
-        <div className="nav__item nav-dropdown-item">
-            <button className="button">
-                {title === 'Logo' &&
-                    <span>
-                        <img src={logo} className="inactive" alt="apple-logo" />
-                        <img src={logoWhite} className="active" alt="apple-logo" />
-                    </span>
-                    ||
-                    <span>{title}</span>
-                }
-            </button>
-
-            <div className="nav-dropdown-item__dropdown">
-                {list.map((item, i) => {
-                    if (item.text === '---') {
-                        return (<hr key={i} />)
-                    } 
-                    return (
-                            <button key={i} className={"button nav-dropdown-item__dropdown-btn " + (!item.active ? 'nav-dropdown-item__dropdown-btn--inactive' : '')} onClick={item.action}>
-                                {item.icon &&
-                                    <span>
-                                        <img src={item.icon?.normal} className="icon-inactive" alt="" />
-                                        <img src={item.icon?.white} className="icon-active" alt="" />
-                                    </span>
-                                }
-                                {item.text}
-                            </button>
-                        )
-                }
-                )}
-            </div>
-        </div>
-    )
+  return <div className="nav-dropdown-item"
+    onPointerEnter={() => { if (menu && menu !== title) setMenu(title) }}
+    onBlur={event => {
+      if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu('')
+    }}
+    onKeyDown={event => {
+      if (event.key === 'Escape') close()
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault()
+        setMenu(title)
+        const direction = event.key === 'ArrowDown' ? 1 : -1
+        requestAnimationFrame(() => move(direction))
+      }
+    }}>
+    <button className="button nav__item" ref={trigger} aria-expanded={open}
+      onClick={() => setMenu(open ? '' : title)}>{children}</button>
+    {open && <div className="nav-dropdown-item__dropdown" ref={dropdown}>
+      {list.map((item, index) =>
+        <button key={index} className="button" disabled={item.disabled} onClick={() => { close(); item.action() }}>
+          {item.text}
+        </button>
+      )}
+    </div>}
+  </div>
 }

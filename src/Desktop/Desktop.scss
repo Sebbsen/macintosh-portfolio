@@ -68,6 +68,6 @@
         mask: conic-gradient(black 0 0) center / 100% 100%,
               conic-gradient(black 0 0) center / 40% 100% no-repeat,
               conic-gradient(black 0 0) center / 100% 40% no-repeat;
-        mask-composite: subtract;
+        mask-composite: subtract, add;
     }
 }

@@ -1,93 +1,55 @@
-import { useEffect, useState, useRef } from "react";
+import { PointerEvent, ReactNode, useRef, useState } from 'react'
 import './DragDrop.scss'
 
+type Point = { x: number, y: number }
 type DragDropProps = {
-    innerComponent: object,
-    desktopRef: any,
-    defaultPosition: {x: number,y: number},
-    zIndex: number,
-    onMouseDownHandleActiveWindow:()=>void,
-    dragAreaFromTop: number | boolean,
-    isHidden: boolean,
+  children: ReactNode
+  defaultPosition: Point
+  maximized?: boolean
+  activate: () => void
 }
 
-export const DragDrop = ({ desktopRef, innerComponent, defaultPosition, zIndex, onMouseDownHandleActiveWindow, dragAreaFromTop, isHidden }: DragDropProps) => {
-    const dragDropRef = useRef<HTMLDivElement>(null);
-    const [position, setPosition] = useState({x: defaultPosition.x, y: defaultPosition.y})
-    const [isDragging, setIsDragging] = useState(false)
-    const [desktopBounding, setDesktopBounding] = useState({left: 0, top: 0})
-    const [mouseOld, setMouseOld] = useState({x: 0, y: 0})
+export function DragDrop({ children, defaultPosition, maximized, activate }: DragDropProps) {
+  const [position, setPosition] = useState(defaultPosition)
+  const [outline, setOutline] = useState<Point>()
+  const offset = useRef<Point>()
 
-    const style = {
-        transform: `translate(${position.x}px, ${position.y}px)`,
-        zIndex: zIndex,
-        display: isHidden ? 'none': 'block'
-    };
+  function begin(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return
+    activate()
+    const target = event.target as Element
+    if (maximized || !target.closest('.window-frame__header') || target.closest('button, input')) return
+    const frame = event.currentTarget
+    const rect = frame.getBoundingClientRect()
+    offset.current = { x: event.clientX - rect.left, y: event.clientY - rect.top }
+    frame.setPointerCapture(event.pointerId)
+  }
 
-
-    const drag = (e: any) => {
-        onMouseDownHandleActiveWindow();
-        
-        if (dragAreaFromTop && dragDropRef.current) {
-            const mouseToDragelemnt = e.clientY - dragDropRef.current.getBoundingClientRect().top
-
-            if (mouseToDragelemnt > Number(dragAreaFromTop) * desktopRef.current.getBoundingClientRect().width / desktopRef.current.offsetWidth) {
-                return
-            }
-        }
-        
-        const currentDesktopBounding = desktopRef.current.getBoundingClientRect()
-        setDesktopBounding(currentDesktopBounding)
-        
-        setMouseOld({
-            x: e.clientX - currentDesktopBounding.left,
-            y: e.clientY - currentDesktopBounding.top
-        })
-        setIsDragging(true)
+  function move(event: PointerEvent<HTMLDivElement>) {
+    const frame = event.currentTarget
+    const desktop = frame.parentElement
+    if (!desktop || !offset.current || !frame.hasPointerCapture(event.pointerId)) return
+    const bounds = desktop.getBoundingClientRect()
+    const scale = bounds.width / desktop.clientWidth
+    function clamp(value: number, max: number) {
+      return Math.max(0, Math.min(Math.round(value / scale), max))
     }
-    
-    const drop = () => {
-        setIsDragging(false)       
-    }
+    setOutline({
+      x: clamp(event.clientX - bounds.left - offset.current.x, desktop.clientWidth - frame.offsetWidth - 1),
+      y: clamp(event.clientY - bounds.top - offset.current.y, desktop.clientHeight - frame.offsetHeight - 1),
+    })
+  }
 
-    const handleDrag = (e: any) => {
-        const mouseNewX = e.clientX - desktopBounding.left
-        const mouseNewY = e.clientY - desktopBounding.top
+  function finish() {
+    if (outline) setPosition(outline)
+    offset.current = undefined
+    setOutline(undefined)
+  }
 
-        const MouseChangedX = mouseNewX - mouseOld.x
-        const MouseChangedY = mouseNewY - mouseOld.y
-        
-        const scale = desktopRef.current.getBoundingClientRect().width / desktopRef.current.offsetWidth
-        const objNewX = position.x + MouseChangedX / scale
-        const objNewY = position.y + MouseChangedY / scale
-        
-        setPosition({x:objNewX, y:objNewY})
-
-        handleOverflow(mouseNewX / scale, mouseNewY / scale)
-    }
-
-    const handleOverflow = (mouseNewX: number, mouseNewY: number) => {
-        if (
-            mouseNewX < 0 || 
-            mouseNewX > desktopRef.current.offsetWidth ||
-            mouseNewY < 0 || 
-            mouseNewY > desktopRef.current.offsetHeight
-            ) {
-            
-            drop()
-        }
-    }
-    
-    useEffect(() => {
-        if (isDragging) desktopRef.current.addEventListener("mousemove", handleDrag);
-        else desktopRef.current.removeEventListener("mousemove", handleDrag);
-        return () => desktopRef.current.removeEventListener("mousemove", handleDrag);
-    }, [isDragging])
-
-
-    return (
-        <div ref={dragDropRef} className="drag-drop" style={style} onMouseDown={ drag } onMouseUp={ drop }>
-            {innerComponent}
-        </div>
-    )
+  return <div className="drag-drop"
+    style={maximized ? { inset: 0 } : { left: position.x, top: position.y }}
+    onPointerDown={begin} onPointerMove={move} onPointerUp={finish} onLostPointerCapture={() => setOutline(undefined)}>
+    {children}
+    {outline && <div className="drag-outline" style={{ left: outline.x - position.x, top: outline.y - position.y }} />}
+  </div>
 }
