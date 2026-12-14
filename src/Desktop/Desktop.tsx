@@ -18,7 +18,7 @@ function Content({ item }: { item: DesktopWindow }) {
     case 'note': return <NoteContent defaultText={item.content || ''} id={item.id} />
     case 'help': return <div className="mac-help">
       <h3 className="headline">Using this Mac</h3>
-      <p>Double-click desktop icons to open them. Choose Portfolio for all projects. Click pictures to enlarge them.</p>
+      <p>Double-click desktop icons to open them. Choose Portfolio → More Work to browse projects. Click pictures to enlarge them.</p>
       <p>Drag the striped title bar to move a window. Double-click it to zoom or restore.</p>
       <p>Use Window to switch apps. Navigate menus with arrow keys and press Esc to dismiss them.</p>
       <p>Focus enlarges the entire Mac. Desktop notes last until you close them or reload.</p>

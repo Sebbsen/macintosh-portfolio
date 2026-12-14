@@ -48,7 +48,7 @@ export function Work({ compact, project, select }: WorkProps) {
     <ProjectIndex select={openFromList} hidden={!!project} />
     {project && <>
       <nav className="work-toolbar" aria-label="Browse projects">
-        <button onClick={() => select()}>‹ All work</button>
+        <button onClick={() => select()}>‹ More Work</button>
         <span>{index + 1} / {projects.length}</span>
         <button onClick={() => select(previous)} aria-label="Previous project">‹</button>
         <button onClick={() => select(next)} aria-label="Next project">›</button>

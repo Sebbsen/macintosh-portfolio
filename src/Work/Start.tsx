@@ -1,4 +1,4 @@
-import { featuredProjects, profile, Project, projects, specialized } from '../portfolio'
+import { featuredProjects, profile, Project, specialized } from '../portfolio'
 import portrait from '../images/sebastian-gremm-profil.png'
 import { ProjectIcon } from './ProjectIcon'
 import './Start.scss'
@@ -33,7 +33,7 @@ export function Start({ select, about }: StartProps) {
       ))}
     </div>
     <button className="browse" onClick={() => select()}>
-      All projects ({projects.length}) <span aria-hidden="true">→</span>
+      More Work <span aria-hidden="true">→</span>
     </button>
   </div>
 }

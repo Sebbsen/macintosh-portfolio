@@ -19,9 +19,9 @@ export function ProjectIndex({ select, hidden }: { select: (project: Project) =>
     setCategory('All')
   }
 
-  return <section hidden={hidden} aria-label="All projects">
+  return <section hidden={hidden} aria-label="More Work">
     <div className="work-heading">
-      <h2>All Work</h2>
+      <h2>More Work</h2>
       <span role="status">{results.length} of {projects.length}</span>
     </div>
     <div className="filters">

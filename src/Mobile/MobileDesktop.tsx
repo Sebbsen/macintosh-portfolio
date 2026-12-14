@@ -153,7 +153,7 @@ export function MobileDesktop() {
             {panel === 'Help' && (
               <div className="help-text">
                 <h3>Using this Mac</h3>
-                <p>Tap About for my background and skills. Portfolio opens all projects. Tap a picture, then Actual size to explore the details.</p>
+                <p>Tap About for my background and skills. Tap Portfolio to browse more projects. Tap a picture, then Actual size to explore the details.</p>
                 <p>The left square closes the window. The right one zooms in or out. Use Window to switch apps or change the wallpaper.</p>
                 <p>Use File to create a note. Links marked ↗ open in a new tab.</p>
               </div>

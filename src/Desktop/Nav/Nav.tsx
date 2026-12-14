@@ -45,7 +45,7 @@ export function Nav({ focus, toggleFocus }: NavProps) {
     ],
     Portfolio: [
       ...featuredProjects.map(project => ({ text: project.name, action: () => openPortfolio(project) })),
-      { text: 'All Work', action: () => openPortfolio(), footer: true },
+      { text: 'More Work', action: () => openPortfolio(), footer: true },
     ],
   }
 
