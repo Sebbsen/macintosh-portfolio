@@ -59,7 +59,7 @@
     'Kolkhorst Brunnenbau': 'kolkhorst', 'Transportmulden Schwier': 'transport', 'TSV Varrel': 'varrel',
   }
   const changes = [
-    ['Projekte', '8d383f2', 'Zehn Fallstudien im Mac und ein externer Eintrag für Basche liefert. Sieben Projekte sind neu. Bitte vor der Veröffentlichung die Bildrechte prüfen. Das Spielbild zeigt einen frühen Stand.', {
+    ['Projekte', '8d383f2', 'Zehn Fallstudien im Mac. Sieben Projekte sind neu. Bitte vor der Veröffentlichung die Bildrechte prüfen. Das Spielbild zeigt einen frühen Stand.', {
       'Rundgang · GIF': 'portfolio.gif', 'Übersicht': 'index.png',
       ...Object.fromEntries(Object.entries(cases).map(([name, id]) => [name, 'case-' + id + '.png'])),
     }],
@@ -114,6 +114,10 @@
     }],
     ['Fensterrand', 'fd8e49f', 'Zieh ein Fenster an der Titelleiste über den linken oder rechten Bildschirmrand. Bis zu einem Viertel der Fensterbreite kann aus dem Bild ragen. Das funktioniert auch im Fokusmodus.', {
       'Verschieben am Rand · GIF': 'window-edges.gif',
+    }],
+    ['Portfolio', '70932c8', 'Unter der Überschrift „Selected Work“ stehen die drei Projekte aus dem Startfenster des jeweiligen Profils. „All Work“ öffnet alle 13 Fallstudien und setzt die Filter zurück. Beim Zurückgehen aus einer Fallstudie bleibt die Suche erhalten.', {
+      'Software Development': 'menu-SD.png', 'Frontend': 'menu-FE.png',
+      'Game Development': 'menu-GD.png', 'All Work': 'menu-all.png',
     }],
   ]
   const find = selector => document.querySelector(selector)
