@@ -1,150 +1,84 @@
-import React, { useContext, useState } from "react";
+import { createContext, ReactNode, useContext, useState } from 'react'
+import type { Project } from './portfolio'
 
-const DesktopContext = React.createContext({});
-
-export const useDesktopContext = () => {
-    return useContext(DesktopContext)
+type WindowType = 'note' | 'about' | 'work'
+type DesktopWindow = {
+  id: number
+  type: WindowType
+  title: string
+  content?: string
+  defaultPosition: { x: number, y: number }
+  width: string
+  height?: string
+  project?: Project
 }
 
-type DesktopContextProps = {
-    childern: object
+function initialWindows(): DesktopWindow[] {
+  return [
+    { type: 'note', id: 1, title: 'Note - Todos', content: '- <s>Add DragDrop</s> <br />- <s>Add Note</s> <br />- <s>Add About Me</s> <br />- Implement game <br />- Add 3D model <br />- Safe state local',
+      defaultPosition: { x: 31, y: 24 }, width: '190px', height: '145px' },
+    { type: 'about', id: 2, title: 'About Me', defaultPosition: { x: 95, y: 95 }, width: '375px' },
+  ]
 }
 
-export const DesktopProvider = ({ childern }: DesktopContextProps) => {
+let nextId = 3
 
-    const defaultWindows = [
-        {
-            type: 'note',
-            id: 100001,
-            title:'Note - Todos',
-            content: '- <s>Add DragDrop</s> <br />- <s>Add Note</s> <br />- <s>Add About Me</s> <br />- Implement game <br />- Add 3D model <br />- Safe state local',
-            defaultPosition: {x:31, y: 24},
-            width: '190px',
-            height: '145px',
-            zIndex: 1,
-            isHidden: false,
-        },
-        {
-            type: 'about',
-            id: 100002,
-            title:'About Me',
-            defaultPosition: {x:95, y: 95},
-            width: '375px',
-            zIndex: 2,
-            isHidden: false,
-        }
-    ]
+function useWindows() {
+  // Paint order doubles as the activation stack.
+  const [windowsState, setWindows] = useState(initialWindows)
+  const activeWindow = windowsState[windowsState.length - 1]
 
-    const [windowsState, setWindowsState] = useState(defaultWindows)
-    const [newWindowPosition, setNewWindowPosition] = useState({x: 41,y: 34})
+  function handleActiveWindow(id: number) {
+    setWindows(stack => {
+      const current = stack.find(w => w.id === id)
+      if (!current || current === stack[stack.length - 1]) return stack
+      return [...stack.filter(w => w !== current), current]
+    })
+  }
 
-    const handleActiveWindow = (id: number) => {
-        let windowArray = [...windowsState];
-        let clickedWindowZIndex = windowArray[windowArray.findIndex((singleWindow => singleWindow.id == id))].zIndex;
-        windowArray = windowArray.map(singleWindow => {
-            let newZIndex;
+  function handleCloseWindow(id: number) {
+    setWindows(stack => stack.filter(w => w.id !== id))
+  }
 
-            if (singleWindow.id === id) {
-                newZIndex = windowsState.length;  
-            } else if ( singleWindow.zIndex > clickedWindowZIndex) {
-                newZIndex = singleWindow.zIndex !== 1 ? singleWindow.zIndex - 1 : 1;
-            } else {
-                newZIndex = singleWindow.zIndex
-            }
+  function addWindow(type: WindowType, project?: Project) {
+    const id = nextId++
+    setWindows(stack => {
+      const offset = (stack.length % 8) * 12
+      const defaults = {
+        work: { title: 'Portfolio', width: '460px', height: '294px', defaultPosition: { x: 17, y: 12 } },
+        about: { title: 'About Me', width: '375px', defaultPosition: { x: 60, y: 50 } },
+        note: { title: 'My Note', width: '190px', height: '145px', content: '', defaultPosition: { x: 30 + offset, y: 18 + offset } },
+      }
+      return [...stack, { id, type, project, ...defaults[type] }]
+    })
+  }
 
-            singleWindow.zIndex = newZIndex;
-
-            return singleWindow;
-        });
-        setWindowsState(windowArray);
+  function openWindow(type: WindowType, project?: Project) {
+    const current = [...windowsState].reverse().find(w => w.type === type)
+    if (!current) return addWindow(type, project)
+    if (type === 'work') {
+      setWindows(stack => [...stack.filter(w => w.id !== current.id), { ...current, project }])
+    } else {
+      handleActiveWindow(current.id)
     }
+  }
 
-    const handleCloseWindow = (id:number) => {
-        let windowArray = [...windowsState];
-        let currentWindowZIndex = windowArray[windowArray.findIndex((singleWindow => singleWindow.id == id))].zIndex;
-        windowArray = windowArray.filter(e=>e.id != id).map(singleWindow => {
-            if ( singleWindow.zIndex > currentWindowZIndex) {
-                singleWindow.zIndex --;
-                return singleWindow
-            }
+  function changeWindowValue(id: number, key: 'title' | 'content', value: string) {
+    setWindows(stack => stack.map(w => w.id === id ? { ...w, [key]: value } : w))
+  }
 
-            return singleWindow
-        });
-        
-        setWindowsState(windowArray);
-    }
+  return { windowsState, activeWindow, handleActiveWindow, handleCloseWindow, addWindow, openWindow,
+    changeWindowValue, resetDesktop: () => setWindows(initialWindows()) }
+}
 
-    const addWindow = (type: string) => {
-        if (windowsState.length > 25) {
-            return
-        }
+const DesktopContext = createContext<ReturnType<typeof useWindows> | null>(null)
 
-        let specificWindow;
-        const basicWindow = {
-            type: 'basic',
-            id: Math.floor(100000 + Math.random() * 900000),
-            title:'Basic Window',
-            content: 'Basic Window',
-            defaultPosition: {x:newWindowPosition.x, y: newWindowPosition.y},
-            width: '190px',
-            zIndex: windowsState.length + 1,
-            isHidden: false,
-        }
+export function useDesktopContext() {
+  const desktop = useContext(DesktopContext)
+  if (!desktop) throw new Error('Missing DesktopProvider')
+  return desktop
+}
 
-        if(type === 'note') {
-            specificWindow = {
-                type: 'note',
-                title:'Note - MyNote',
-                content: '',
-                width: '190px',
-                height: '145px',
-            }
-        } else if(type === 'about') {
-            specificWindow = {
-                type: 'about',
-                title:'About Me',
-                width: '375px',
-            }
-        }
-        setNewWindowPosition({x: newWindowPosition.x + 10, y: newWindowPosition.y + 10})
-        const newWindow = {...basicWindow, ...specificWindow}
-        // @ts-ignore:
-        setWindowsState([...windowsState, newWindow])
-    }
-
-    const removeWindow = (id: number) => {
-        setWindowsState(windowsState.filter(e=>e.id !== id));
-    }
-
-    const openWindow = (type: string) => {
-        const windowsOfType = windowsState.filter(e => e.type === type)
-        
-        if (windowsOfType.length > 0) {
-            const highestZindexOfType = Math.max(...windowsOfType.map(e => e.zIndex));
-            const windowsOfTypeHighest = windowsOfType.filter(e => e.zIndex === highestZindexOfType)[0];
-            handleActiveWindow(windowsOfTypeHighest.id)
-        } else {
-            addWindow(type);
-        }
-    }
-
-    const changeWindowValue = (id: number, key: any, value: string | number) => {
-        let windowArray = [...windowsState];
-        // @ts-ignore:
-        windowArray[windowArray.findIndex((singleWindow => singleWindow.id == id))][key] = value;
-        setWindowsState(windowArray)
-    }
-
-    const resetDesktop = () => {
-        setWindowsState([])
-        setTimeout(()=>{setWindowsState(defaultWindows)}, 1)
-        
-    }
-
-    return (
-        <DesktopContext.Provider value={{windowsState, handleActiveWindow, handleCloseWindow, addWindow, removeWindow, openWindow, changeWindowValue, resetDesktop}}>
-            {childern}
-        </DesktopContext.Provider>
-    )
-
+export function DesktopProvider({ children }: { children: ReactNode }) {
+  return <DesktopContext.Provider value={useWindows()}>{children}</DesktopContext.Provider>
 }

@@ -33,7 +33,7 @@ function App() {
           <div className="app" style={style}>
             <img className="screen-overlay screen-overlay--refl" src={bgMacRefl} alt="" />
             <img className="screen-overlay screen-overlay--shadow" src={bgMacShadow} alt="" />
-            <DesktopProvider childern={<Desktop />} />
+            <DesktopProvider><Desktop /></DesktopProvider>
           </div>
         </div>
       )}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { projects, skills } from '@/portfolio'
+import { Project, skills } from '@/portfolio'
 import apple from '@/icons/apple-logo.svg'
 import system from '@/icons/system-icon.svg'
 import portrait from '@/images/sebastian-gremm-profil.png'
@@ -7,17 +7,13 @@ import mac from './icons/mac.png'
 import tools from './icons/skills.png'
 import notes from './icons/notes.png'
 import github from './icons/github.png'
-import alcina from './icons/alcina.png'
-import bette from './icons/bette.png'
-import audi from './icons/audi.png'
-import basche from './icons/basche.png'
+import { Work } from '../Work/Work'
 import { Notes, useNotes } from './Notes'
 import './MobileDesktop.scss'
 
 const apps = { Portfolio: mac, Skills: tools, Notes: notes }
 type Panel = keyof typeof apps | 'Help'
 type Menu = 'Apple' | 'File' | 'View'
-const projectIcons = { alcina, bette, audi, basche }
 const githubUrl = 'https://github.com/Sebbsen'
 
 function Clock() {
@@ -30,7 +26,7 @@ function Clock() {
   return <time dateTime={time}>{time}</time>
 }
 
-function Portfolio() {
+function Profile() {
   return (
     <>
       <div className="profile">
@@ -40,29 +36,12 @@ function Portfolio() {
           <p>Frontend Developer<br />since 2019</p>
         </div>
       </div>
-      <div className="work-heading">
-        <h2>Selected Work</h2>
-        <span>{projects.length} items</span>
-      </div>
-      <ul className="project-list">
-        {projects.map(({ id, name, url, agency }) => (
-          <li key={id}>
-            <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${name}${agency ? ' (' + agency + ')' : ''}, opens in a new tab`}>
-              <img src={projectIcons[id]} alt="" />
-              {name}
-              {agency && <span>{agency}</span>}
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M2 14 14 2M4 2h10v10" fill="none" stroke="currentColor" strokeWidth="2" />
-              </svg>
-            </a>
-          </li>
-        ))}
-      </ul>
     </>
   )
 }
 
 export function MobileDesktop() {
+  const [project, select] = useState<Project>()
   const [panel, setPanel] = useState<Panel | null>('Portfolio')
   const [menu, setMenu] = useState<Menu | null>(null)
   const [expanded, setExpanded] = useState(false)
@@ -72,6 +51,7 @@ export function MobileDesktop() {
   const launcher = useRef<HTMLElement>(null)
 
   function open(next: Panel | null) {
+    select(undefined)
     setPanel(next)
     setMenu(null)
     setExpanded(false)
@@ -88,6 +68,7 @@ export function MobileDesktop() {
         bar.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus()
         setMenu(null)
       } else if (expanded) setExpanded(false)
+      else if (project) select(undefined)
       else {
         launcher.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus()
         setPanel(null)
@@ -99,7 +80,7 @@ export function MobileDesktop() {
       document.removeEventListener('pointerdown', dismiss)
       document.removeEventListener('keydown', escape)
     }
-  }, [menu, expanded])
+  }, [menu, expanded, project])
 
   function menuButton(label: Menu) {
     return (
@@ -170,7 +151,10 @@ export function MobileDesktop() {
               <h2 id="window-name" aria-live="polite">{panel}</h2>
               <button aria-label={expanded ? 'Restore window' : 'Zoom window'} onClick={toggleSize}><span /></button>
             </div>
-            {panel === 'Portfolio' && <Portfolio />}
+            {panel === 'Portfolio' && <>
+              {!project && <Profile />}
+              <Work project={project} select={next => { select(next); window.scrollTo(0, 0) }} />
+            </>}
             {panel === 'Skills' && (
               <ul className="skill-list">
                 {skills.map(skill => <li key={skill}><img src={system} alt="" />{skill}</li>)}
@@ -180,7 +164,7 @@ export function MobileDesktop() {
             {panel === 'Help' && (
               <div className="help-text">
                 <h3>Using this Mac</h3>
-                <p>Tap an icon to open it. Projects and GitHub open in a new tab.</p>
+                <p>Tap an icon to open it. Tap a project to read its story. Links marked ↗ open in a new tab.</p>
                 <p>The left square closes the window. The right one zooms in or out.</p>
                 <p>Use File to create a note or View to change the wallpaper.</p>
               </div>

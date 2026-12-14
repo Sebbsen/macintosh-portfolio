@@ -1,5 +1,5 @@
-import { projects } from '@/portfolio';
-import { useEffect, useState } from "react";
+import { projects, basche } from '@/portfolio';
+
 import './Nav.scss'
 
 import { useDesktopContext } from "../../DesktopContext";
@@ -20,18 +20,7 @@ type NavProps = {
 }
 
 export const Nav = ({ currentWindow }: NavProps) => {
-    // @ts-ignore: Type '{}' must have a '[Symbol.iterator]()' method that returns an iterator
-    const {windowsState, addWindow, openWindow, removeWindow, resetDesktop} = useDesktopContext();
-    
-    const windowChanged = () => {
-        console.log(currentWindow);
-    }
-    
-    useEffect(() => {
-        windowChanged();
-    }, [currentWindow])
-
-    const activeWindow = windowsState.filter((window: any) => window.zIndex === windowsState.length)[0]
+    const {activeWindow, addWindow, openWindow, handleCloseWindow, resetDesktop} = useDesktopContext();
     const activeWindowId = activeWindow?.id
 
     return (
@@ -51,7 +40,7 @@ export const Nav = ({ currentWindow }: NavProps) => {
                     title="File" 
                     list={[
                         {icon: undefined, text: 'Add Note', action: () => addWindow('note'), active: true},
-                        {icon: undefined, text: 'Delete Note', action: () => removeWindow(activeWindowId), active: activeWindow?.type === 'note'},
+                        {icon: undefined, text: 'Delete Note', action: () => handleCloseWindow(activeWindowId), active: activeWindow?.type === 'note'},
                         {icon: undefined, text: 'Copy Note', active: false},
                         {icon: undefined, text: '---', active: true},
                         {icon: undefined, text: 'Print', active: false},
@@ -60,25 +49,27 @@ export const Nav = ({ currentWindow }: NavProps) => {
                 <NavDropdownItem 
                     title="Edit" 
                     list={[
-                        {icon: undefined, text: 'Reset Desktop', action: () => resetDesktop('about'), active: true},
+                        {icon: undefined, text: 'Reset Desktop', action: () => resetDesktop(), active: true},
                         {icon: undefined, text: 'Select All', active: false},
                     ]}
                 />
                 <NavDropdownItem 
                     title="View" 
                     list={[
-                        {icon: undefined, text: 'Close Window', action: () => removeWindow(activeWindowId), active: true},
+                        {icon: undefined, text: 'Close Window', action: () => handleCloseWindow(activeWindowId), active: true},
                         {icon: undefined, text: 'Maximize', active: false},
                     ]}
                 />
                 <NavDropdownItem 
                     title="Portfolio" 
-                    list={projects.map(({name, agency, url}) => ({
-                        icon: undefined,
-                        text: agency ? `${name} (${agency})` : name,
-                        action: () => window.open(url, '_blank', 'noopener,noreferrer'),
-                        active: true,
-                    }))}
+                    list={[
+                        {icon: undefined, text: 'All work', action: () => openWindow('work'), active: true},
+                        {icon: undefined, text: '---', active: true},
+                        ...projects.map(project => ({
+                            icon: undefined, text: project.name, action: () => openWindow('work', project), active: true,
+                        })),
+                        {icon: undefined, text: basche.name + ' ↗', action: () => window.open(basche.url, '_blank', 'noopener,noreferrer'), active: true},
+                    ]}
                 />
             </div>
             <div className="nav__section nav__section--right">

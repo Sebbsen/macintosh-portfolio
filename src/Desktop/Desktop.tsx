@@ -1,5 +1,6 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import './Desktop.scss'
+import { Work } from '../Work/Work'
 
 import { useDesktopContext } from "../DesktopContext";
 import { Nav } from "./Nav/Nav"
@@ -10,8 +11,7 @@ import { NoteContent } from "./Windows/NoteContet/NoteContet";
 
 export const Desktop = () => {
     const desktopMainRef = useRef(null);
-    // @ts-ignore: Type '{}' must have a '[Symbol.iterator]()' method that returns an iterator
-    const {windowsState, handleActiveWindow, handleCloseWindow} = useDesktopContext();
+    const {windowsState, openWindow, handleActiveWindow, handleCloseWindow} = useDesktopContext();
 
     return (
         <div className="desktop">
@@ -20,12 +20,15 @@ export const Desktop = () => {
             </header>
             <main ref={desktopMainRef} className="desktop__main">
 
-                {windowsState.map((singleWindow:any) => {
-                    const {type, id, title, content, defaultPosition, width, height, zIndex, isHidden} = singleWindow;
+                {windowsState.map((singleWindow, index) => {
+                    const zIndex = index + 1;
+                    const {type, id, title, content, defaultPosition, width, height, project} = singleWindow;
                     let windowElement;
                     let editable = false;
-                    if (type === 'note') {
-                        windowElement = <NoteContent defaultText={content} id={id} />
+                    if (type === 'work') {
+                        windowElement = <Work project={project} select={next => openWindow('work', next)} />
+                    } else if (type === 'note') {
+                        windowElement = <NoteContent defaultText={content || ''} id={id} />
                         editable = true;
                     } else if (type === 'about') {
                         windowElement = <AboutMeContent />
@@ -42,7 +45,7 @@ export const Desktop = () => {
                             zIndex={zIndex}
                             onMouseDownHandleActiveWindow={() => handleActiveWindow(id)}
                             dragAreaFromTop={20}
-                            isHidden={isHidden}
+                            isHidden={false}
                         />
                     )
                 }
