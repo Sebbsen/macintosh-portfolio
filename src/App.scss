@@ -43,27 +43,38 @@ body {
   }
 }
 
-.app {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.mac-viewport {
+  position: relative;
   height: 100vh;
-  --offset: max(0px, 396px - 50vh);
-  padding-top: calc(2 * var(--offset));
-  background-position: center calc(50% + var(--offset));
-  overflow: hidden;
+  overflow: clip;
+}
+
+// Center the entire scene on the CRT so photo, reflections and UI move together.
+.app {
+  --crt-x: 2px;
+  --crt-y: 174px;
+  position: absolute;
+  inset: -180px -4px;
+  display: grid;
+  place-items: center;
+  background-position: calc(50% + var(--crt-x)) calc(50% + var(--crt-y));
   background-repeat: no-repeat;
   background-size: 3028px;
+  transform: translate(calc(-1 * var(--crt-x)), calc(max(0px, 396px - 50vh) - var(--crt-y)));
+  transition: transform 650ms ease-in-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .screen-overlay {
   position: absolute;
   left: 50%;
-  top: calc(50% + var(--offset));
+  top: 50%;
   width: 541px;
   transform: translate(-50%, -50%);
-  margin-top: -177px;
-  margin-left: -5px;
+  margin: -3px 0 0 -3px;
   z-index: 99999;
   pointer-events: none;
 
@@ -104,9 +115,4 @@ hr {
   width: 100%;
   margin: 0;
   border-top: 1px dashed black;
-}
-.app:has(.desktop--focus) {
-  padding: 0;
-  background: #222633 !important;
-  .screen-overlay { display: none; }
 }

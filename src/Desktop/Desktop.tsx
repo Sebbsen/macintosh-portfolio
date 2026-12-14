@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import './Desktop.scss'
 import { Start } from '../Work/Start'
 import { Shortcuts } from './Shortcuts'
@@ -9,10 +8,6 @@ import { WindowFrame } from './WindowFrame/WindowFrame'
 import { DragDrop } from './Helper/DragDrop/DragDrop'
 import { AboutMeContent } from './Windows/AboutMeContent/AboutMeContent'
 import { NoteContent } from './Windows/NoteContet/NoteContet'
-
-function screenScale() {
-  return Math.min(2.5, (window.innerWidth - 64) / 498, (window.innerHeight - 64) / 364)
-}
 
 function Content({ item }: { item: DesktopWindow }) {
   const { openWindow } = useDesktopContext()
@@ -31,21 +26,14 @@ function Content({ item }: { item: DesktopWindow }) {
   }
 }
 
-export function Desktop() {
-  const [focus, setFocus] = useState(false)
-  const [scale, setScale] = useState(screenScale)
+type DesktopProps = { focus: boolean, toggleFocus: () => void }
+
+export function Desktop({ focus, toggleFocus }: DesktopProps) {
   const { windowsState, activeWindow, handleActiveWindow } = useDesktopContext()
 
-  useEffect(() => {
-    const resize = () => setScale(screenScale())
-    window.addEventListener('resize', resize)
-    return () => window.removeEventListener('resize', resize)
-  }, [])
-
-  return <div className={focus ? 'desktop desktop--focus' : 'desktop'}
-    style={focus ? { transform: 'scale(' + scale + ')' } : undefined}>
+  return <div className="desktop">
     <header className="desktop__header">
-      <Nav focus={focus} toggleFocus={() => setFocus(!focus)} />
+      <Nav focus={focus} toggleFocus={toggleFocus} />
     </header>
     <main className="desktop__main">
       <Shortcuts />

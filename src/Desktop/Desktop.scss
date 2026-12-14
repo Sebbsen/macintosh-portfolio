@@ -5,8 +5,6 @@
     flex-direction: column;
     width: 498px;
     height: 364px;
-    margin-top: -349px;
-    margin-left: -5px;
     background-color: $desktop-bg-color;
     border-radius: 1rem;
     border: 1px solid $border-color;
@@ -44,14 +42,6 @@
         &[aria-pressed=true] svg { filter: invert(1); }
         &[aria-pressed=true] span, &:focus-visible span { background: black; color: white; }
     }
-}
-
-.desktop--focus {
-    margin: 0;
-    box-shadow: 0 0 0 5px #0e1016, 0 0 0 6px #505364;
-    background: #4a8383;
-    background-image: repeating-conic-gradient(#356f70 0 25%, transparent 0 50%);
-    background-size: 2px 2px;
 }
 
 .nav .focus-toggle {
