@@ -1,0 +1,72 @@
+.work .filters {
+  display: flex;
+  padding: 6px var(--pad);
+  gap: var(--gap);
+  align-items: center;
+  border-bottom: var(--line) solid black;
+
+  div {
+    display: flex;
+    border: var(--line) solid;
+    button {
+      flex: 1;
+      min-height: 22px;
+      padding-inline: 8px;
+      &[aria-pressed=true] { color: white; background: black; }
+      &:hover:not([aria-pressed=true]) { background: #e0efff; }
+    }
+    button + button { border-left: var(--line) solid black; }
+  }
+
+  label {
+    position: relative;
+    flex: 1;
+    svg { position: absolute; top: 50%; left: 7px; transform: translateY(-50%); }
+  }
+  input {
+    width: 100%;
+    border: var(--line) solid;
+    border-radius: 0;
+    font: inherit;
+    padding: 1px 5px 1px 28px;
+    min-height: 24px;
+    user-select: text;
+    -webkit-user-select: text;
+    background: white;
+    color: black;
+    &::placeholder { color: #555; }
+  }
+}
+
+.desktop .work .project-list {
+  button, a { min-height: 36px; }
+}
+
+.work .no-results {
+  padding: 28px;
+  text-align: center;
+  button {
+    margin-top: 12px;
+    padding: 8px 14px;
+    min-height: var(--target);
+    color: white;
+    background: black;
+  }
+}
+
+.mobile-desktop .work .filters {
+  display: grid;
+  gap: 8px;
+  padding-block: 12px;
+  button, input { min-height: 44px; }
+  button { padding-inline: 4px; }
+}
+
+.work .project-list small {
+  display: block;
+  margin-top: 3px;
+  opacity: .8;
+  font-size: .9em;
+}
+
+.work .project-list button:has(small) { min-height: 55px; }

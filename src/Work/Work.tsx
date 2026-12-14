@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { basche, Project, projects } from '../portfolio'
+import { Project, projects } from '../portfolio'
 import { ProjectIcon } from './ProjectIcon'
 import './Work.scss'
+import { ProjectIndex } from './ProjectIndex'
 
 type WorkProps = {
   project?: Project
@@ -27,28 +28,8 @@ export function Work({ project, select }: WorkProps) {
   const previous = projects[(index + projects.length - 1) % projects.length]
 
   return <div className="work" ref={panel}>
-    {!project ? <>
-      <div className="work-heading">
-        <h2>Selected Work</h2>
-        <span>{projects.length + 1} items</span>
-      </div>
-      <ul className="project-list">
-        {projects.map(item => (
-          <li key={item.id}>
-            <button data-id={item.id} onClick={() => select(item)}>
-              <ProjectIcon id={item.id} />
-              {item.name}
-              <span aria-hidden="true">›</span>
-            </button>
-          </li>
-        ))}
-        <li>
-          <a href={basche.url} target="_blank" rel="noopener noreferrer">
-            <ProjectIcon id={basche.id} />{basche.name}<span aria-label="opens in a new tab">↗</span>
-          </a>
-        </li>
-      </ul>
-    </> : <>
+    <ProjectIndex select={select} hidden={!!project} />
+    {project && <>
       <nav className="work-toolbar" aria-label="Browse projects">
         <button onClick={() => select()}>‹ All work</button>
         <span>{index + 1} / {projects.length}</span>
