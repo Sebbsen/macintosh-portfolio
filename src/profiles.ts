@@ -18,6 +18,22 @@ export const general: Profile = {
 }
 
 export const profiles: Record<string, Profile> = {
+  GD: {
+    role: 'Game Developer',
+    headline: 'Gameplay programming · Godot & Unity',
+    about: 'I build gameplay systems in Godot and prototype in Unity. In I Am NOT an Addict, I wrote the code that turns a roulette spin into damage, healing or shields. I also tested my AR portal with around 30 visitors at a Roman temple in Xanten.',
+    skills: ['Godot', 'GDScript', 'Game design', 'Unity', 'C#', 'Prototyping', 'Quest 3', 'Spatial audio', 'Playtesting', 'Git', 'JavaScript', 'Blockly'],
+    priority: ['godot', 'ruins', 'blockly', 'joss', 'python', 'dotnet'],
+    captions: {
+      godot: 'Roulette combat · Godot',
+      ruins: 'Walk-through AR portal · Unity',
+      blockly: 'Coding puzzles · Player feedback',
+    },
+    stories: {
+      godot: 'In our roguelike, a spinning wheel resolves combat. I mapped the ball’s angle relative to the wheel to one of 37 pockets. The winning number determines damage, healing or shields.',
+      ruins: 'I built a portal in Unity that visitors could walk through wearing a Quest 3. Spatial audio and a point cloud bring the Roman temple back to life. Around 30 people tried it in Xanten.',
+    },
+  },
   SD: {
     role: 'Software Developer',
     headline: 'C# & .NET · Java · 3 years in agile teams',
