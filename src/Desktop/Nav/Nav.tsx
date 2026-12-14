@@ -1,3 +1,4 @@
+import { projects } from '@/portfolio';
 import { useEffect, useState } from "react";
 import './Nav.scss'
 
@@ -72,12 +73,12 @@ export const Nav = ({ currentWindow }: NavProps) => {
                 />
                 <NavDropdownItem 
                     title="Portfolio" 
-                    list={[
-                        {icon: undefined, text: 'Alcina (u+i)', action: () => window.open('https://www.alcina.com/de-de','_blank'), active: true},
-                        {icon: undefined, text: 'Bette (u+i)', action: () => window.open('https://www.my-bette.com/','_blank'), active: true},
-                        {icon: undefined, text: 'Audi BKK (u+i)', action: () => window.open('https://www.audibkk.de/','_blank'), active: true},
-                        {icon: undefined, text: 'Basche liefert ', action: () => window.open('https://www.basche-liefert.de/','_blank'), active: true},
-                    ]}
+                    list={projects.map(({name, agency, url}) => ({
+                        icon: undefined,
+                        text: agency ? `${name} (${agency})` : name,
+                        action: () => window.open(url, '_blank', 'noopener,noreferrer'),
+                        active: true,
+                    }))}
                 />
             </div>
             <div className="nav__section nav__section--right">

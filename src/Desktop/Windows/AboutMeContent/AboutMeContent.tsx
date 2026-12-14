@@ -1,3 +1,4 @@
+import { skills } from '@/portfolio';
 import { useEffect, useState } from "react";
 import profil from '@/images/sebastian-gremm-profil.png';
 import helpIcon from '@/icons/help-icon.svg';
@@ -37,14 +38,12 @@ export const AboutMeContent = () => {
             <div>
                 <h3 className="headline headline--h3">Few Things I Do:</h3>
                 <ul className="about-me-content__list">
-                    <li><img src={helpIcon} alt="" /> HTML</li>
-                    <li><img src={systemIcon} alt="" /> CSS</li>
-                    <li><img src={systemIcon} alt="" /> SASS</li>
-                    <li><img src={systemIcon} alt="" /> TAILWIND</li>
-                    <li><img src={helpIcon} alt="" /> JS</li>
-                    <li><img src={helpIcon} alt="" /> VUE</li>
-                    <li><img src={systemIcon} alt="" /> WORDPRESS</li>
-                    <li><img src={systemIcon} alt="" /> PIMCORE</li>
+                    {skills.map(skill => (
+                        <li key={skill}>
+                            <img src={['HTML', 'JavaScript', 'Vue'].includes(skill) ? helpIcon : systemIcon} alt="" />
+                            {skill === 'JavaScript' ? 'JS' : skill.toUpperCase()}
+                        </li>
+                    ))}
                 </ul>
             </div>
         </div>

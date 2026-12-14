@@ -35,6 +35,7 @@ export const Desktop = () => {
 
                     return (
                         <DragDrop 
+                            key={id}
                             defaultPosition={{x:defaultPosition.x, y: defaultPosition.y}} 
                             desktopRef={desktopMainRef} 
                             innerComponent={<WindowFrame title={title} content={windowElement} active={zIndex === windowsState.length} width={width} height={height} editable={editable} id={id} onHandleCloseWindow={() => handleCloseWindow(id)} />}
