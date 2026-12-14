@@ -31,12 +31,14 @@ export function DragDrop({ children, defaultPosition, maximized, activate }: Dra
     if (!desktop || !offset.current || !frame.hasPointerCapture(event.pointerId)) return
     const bounds = desktop.getBoundingClientRect()
     const scale = bounds.width / desktop.clientWidth
-    function clamp(value: number, max: number) {
-      return Math.max(0, Math.min(Math.round(value / scale), max))
+    // Keep most of the title bar reachable on either side of the screen.
+    const overhang = Math.floor(frame.offsetWidth / 4)
+    function clamp(value: number, min: number, max: number) {
+      return Math.max(min, Math.min(Math.round(value / scale), max))
     }
     setOutline({
-      x: clamp(event.clientX - bounds.left - offset.current.x, desktop.clientWidth - frame.offsetWidth - 1),
-      y: clamp(event.clientY - bounds.top - offset.current.y, desktop.clientHeight - frame.offsetHeight - 1),
+      x: clamp(event.clientX - bounds.left - offset.current.x, -overhang, desktop.clientWidth - frame.offsetWidth + overhang),
+      y: clamp(event.clientY - bounds.top - offset.current.y, 0, desktop.clientHeight - frame.offsetHeight - 1),
     })
   }
 
