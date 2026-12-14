@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { projects, basche } from '../../portfolio'
+import { featuredProjects } from '../../portfolio'
 import { useDesktopContext } from '../../DesktopContext'
 import helpIcon from '../../icons/help-icon.svg'
 import logo from '../../icons/apple-logo.svg'
@@ -9,7 +9,7 @@ import './Nav.scss'
 type NavProps = { focus: boolean, toggleFocus: () => void }
 
 export function Nav({ focus, toggleFocus }: NavProps) {
-  const { activeWindow, windowsState, addWindow, openWindow, handleActiveWindow,
+  const { activeWindow, windowsState, addWindow, openWindow, openPortfolio, handleActiveWindow,
     handleCloseWindow, resetDesktop, toggleMaximize } = useDesktopContext()
   const [menu, setMenu] = useState('')
   const bar = useRef<HTMLElement>(null)
@@ -44,9 +44,8 @@ export function Nav({ focus, toggleFocus }: NavProps) {
       })),
     ],
     Portfolio: [
-      { text: 'All work', action: () => openWindow('work') },
-      ...projects.map(project => ({ text: project.name, action: () => openWindow('work', project) })),
-      { text: basche.name + ' ↗', action: () => window.open(basche.url, '_blank', 'noopener,noreferrer') },
+      ...featuredProjects.map(project => ({ text: project.name, action: () => openPortfolio(project) })),
+      { text: 'All Work', action: () => openPortfolio(), footer: true },
     ],
   }
 
@@ -54,7 +53,8 @@ export function Nav({ focus, toggleFocus }: NavProps) {
     onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu('') }}>
     <div className="nav__section">
       {Object.entries(menus).map(([name, list]) =>
-        <NavDropdownItem key={name} title={name} list={list} menu={menu} setMenu={setMenu}>
+        <NavDropdownItem key={name} title={name} list={list} menu={menu} setMenu={setMenu}
+          heading={name === 'Portfolio' ? 'Selected Work' : undefined}>
           {name === 'Apple' ? <img src={logo} alt="Apple" /> : name}
         </NavDropdownItem>
       )}

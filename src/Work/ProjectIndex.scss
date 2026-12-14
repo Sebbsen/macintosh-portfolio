@@ -39,12 +39,12 @@
 }
 
 .desktop .work .project-list {
-  button, a { min-height: 36px; }
+  button { min-height: 36px; }
 }
 
 // Keep seven rows plus the filters inside the original 294px work window.
 .desktop .work .project-list:has(li:nth-child(13)) {
-  button, a { min-height: 31px; }
+  button { min-height: 31px; }
 }
 
 .work .no-results {

@@ -10,10 +10,10 @@ import { AboutMeContent } from './Windows/AboutMeContent/AboutMeContent'
 import { NoteContent } from './Windows/NoteContet/NoteContet'
 
 function Content({ item }: { item: DesktopWindow }) {
-  const { openWindow } = useDesktopContext()
+  const { openWindow, openPortfolio, portfolioKey } = useDesktopContext()
   switch (item.type) {
-    case 'home': return <Start about={() => openWindow('about')} select={next => openWindow('work', next)} />
-    case 'work': return <Work project={item.project} select={next => openWindow('work', next)} />
+    case 'home': return <Start about={() => openWindow('about')} select={openPortfolio} />
+    case 'work': return <Work key={portfolioKey} project={item.project} select={next => openWindow('work', next)} />
     case 'about': return <AboutMeContent />
     case 'note': return <NoteContent defaultText={item.content || ''} id={item.id} />
     case 'help': return <div className="mac-help">

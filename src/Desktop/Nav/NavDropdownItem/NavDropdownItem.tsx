@@ -1,16 +1,17 @@
 import { ReactNode, useRef } from 'react'
 import './NavDropdownItem.scss'
 
-export type MenuItem = { text: string, action: () => void, disabled?: boolean }
+export type MenuItem = { text: string, action: () => void, disabled?: boolean, footer?: boolean }
 type Props = {
   title: string
+  heading?: string
   list: MenuItem[]
   menu: string
   setMenu: (name: string) => void
   children: ReactNode
 }
 
-export function NavDropdownItem({ title, list, menu, setMenu, children }: Props) {
+export function NavDropdownItem({ title, heading, list, menu, setMenu, children }: Props) {
   const trigger = useRef<HTMLButtonElement>(null)
   const dropdown = useRef<HTMLDivElement>(null)
   const open = menu === title
@@ -44,8 +45,10 @@ export function NavDropdownItem({ title, list, menu, setMenu, children }: Props)
     <button className="button nav__item" ref={trigger} aria-expanded={open}
       onClick={() => setMenu(open ? '' : title)}>{children}</button>
     {open && <div className="nav-dropdown-item__dropdown" ref={dropdown}>
+      {heading && <h2>{heading}</h2>}
       {list.map((item, index) =>
-        <button key={index} className="button" disabled={item.disabled} onClick={() => { close(); item.action() }}>
+        <button key={index} className="button" data-footer={item.footer} disabled={item.disabled}
+          onClick={() => { close(); item.action() }}>
           {item.text}
         </button>
       )}

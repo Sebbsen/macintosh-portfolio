@@ -13,11 +13,30 @@
     background: white;
     z-index: 1;
 
-    &:has(button:nth-child(14)) button { padding-block: 3px; }
+    h2 {
+      display: flex;
+      align-items: center;
+      min-width: 160px;
+      gap: 6px;
+      margin: 0;
+      padding: 6px 8px 4px;
+      color: #555;
+      font: inherit;
+      &::before, &::after {
+        content: '';
+        flex: 1;
+        border-top: 1px dotted;
+      }
+    }
 
     button {
       text-align: left;
       padding: 5px 12px;
+      &[data-footer] {
+        background: #e8e8e8;
+        border-top: 1px solid black;
+        margin-top: 3px;
+      }
       &:hover:enabled, &:focus-visible { background: black; color: white; }
       &:disabled { color: #777; cursor: default; }
     }

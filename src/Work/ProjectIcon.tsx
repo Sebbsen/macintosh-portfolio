@@ -13,7 +13,6 @@ const stamps: Record<string, string> = {
   kolkhorst: 'M7 0h2v2h1v2h2v2h1v2h1v5h-2v2h-2v1H6v-1H4v-2H2V8h1V6h1V4h2V2h1zM4 8v4h1v1h2v-1H6v-1H5V8z',
   transport: 'M0 3h10v3h4v2h2v5h-2v2h-3v-2H5v2H2v-2H0zM1 4v5h8V4zM11 7v2h3V8h-1V7z',
   varrel: 'M4 1h8v1h2v2h1v8h-1v2h-2v1H4v-1H2v-2H1V4h1V2h2zM5 2v2H3v2H2v5h2v2h2v1h4v-1h2v-2h2V6h-1V4h-2V2H9v2H7V2zM7 5h2v1h2v3h-1v2H6V9H5V6h2z',
-  basche: 'M0 4h2V3h3V2h6v1h3v1h2v9h-3v1h-3v1H6v-1H3v-1H0zM2 5l6 2 6-2-6-2zM9 8v6l6-2V6z',
 }
 
 export function ProjectIcon({ id }: { id: string }) {

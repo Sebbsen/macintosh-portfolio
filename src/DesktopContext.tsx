@@ -26,6 +26,7 @@ let nextId = 3
 function useWindows(visible: boolean) {
   // Paint order doubles as the activation stack.
   const [windowsState, setWindows] = useState(initialWindows)
+  const [portfolioKey, setPortfolioKey] = useState(0)
   const activeWindow = windowsState[windowsState.length - 1]
 
   useWorkLinks(visible, route => {
@@ -73,6 +74,12 @@ function useWindows(visible: boolean) {
     }
   }
 
+  // The menu and welcome screen start a fresh view. Back keeps the current filters.
+  function openPortfolio(project?: Project) {
+    setPortfolioKey(key => key + 1)
+    openWindow('work', project)
+  }
+
   function toggleMaximize(id: number) {
     setWindows(stack => stack.map(w => w.id === id ? { ...w, maximized: !w.maximized } : w))
   }
@@ -86,7 +93,7 @@ function useWindows(visible: boolean) {
     setWindows([{ ...initialWindows()[0], id: nextId++ }])
   }
 
-  return { windowsState, activeWindow, handleActiveWindow, handleCloseWindow, addWindow, openWindow,
+  return { windowsState, activeWindow, portfolioKey, openPortfolio, handleActiveWindow, handleCloseWindow, addWindow, openWindow,
     changeWindowValue, toggleMaximize, resetDesktop }
 }
 

@@ -1,4 +1,4 @@
-import { profile, Project, projects, specialized } from '../portfolio'
+import { featuredProjects, profile, Project, projects, specialized } from '../portfolio'
 import portrait from '../images/sebastian-gremm-profil.png'
 import { ProjectIcon } from './ProjectIcon'
 import './Start.scss'
@@ -20,7 +20,7 @@ export function Start({ select, about }: StartProps) {
       {specialized && about && <button className="about-link" onClick={about}>About me</button>}
     </header>
     <div className="highlights">
-      {projects.slice(0, 3).map(project => (
+      {featuredProjects.map(project => (
         <button key={project.id} onClick={() => select(project)}>
           {project.image ? <img alt="" src={project.image} /> :
             <span className="file-thumb"><ProjectIcon id={project.id} /></span>}
@@ -33,7 +33,7 @@ export function Start({ select, about }: StartProps) {
       ))}
     </div>
     <button className="browse" onClick={() => select()}>
-      All projects ({projects.length + 1}) <span aria-hidden="true">→</span>
+      All projects ({projects.length}) <span aria-hidden="true">→</span>
     </button>
   </div>
 }

@@ -112,8 +112,6 @@ const universityProjects: Project[] = [
   },
 ]
 
-export const basche = { id: 'basche', name: 'Basche liefert', url: 'https://www.basche-liefert.de/' }
-
 export const profile = resolveProfile()
 export const specialized = profile !== general
 export const skills = profile.skills
@@ -124,3 +122,5 @@ const priority = [...profile.priority, ...selection.map(project => project.id)]
 export const projects = selection
   .map(project => ({ ...project, story: profile.stories?.[project.id] ?? project.story }))
   .sort((a, b) => priority.indexOf(a.id) - priority.indexOf(b.id))
+
+export const featuredProjects = projects.slice(0, 3)
