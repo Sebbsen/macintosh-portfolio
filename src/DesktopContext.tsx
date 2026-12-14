@@ -1,4 +1,5 @@
 import { createContext, ReactNode, useContext, useState } from 'react'
+import { recordRoute, useWorkLinks } from './Work/links'
 import type { Project } from './portfolio'
 
 type WindowType = 'help' | 'home' | 'note' | 'about' | 'work'
@@ -22,10 +23,16 @@ function initialWindows(): DesktopWindow[] {
 
 let nextId = 3
 
-function useWindows() {
+function useWindows(visible: boolean) {
   // Paint order doubles as the activation stack.
   const [windowsState, setWindows] = useState(initialWindows)
   const activeWindow = windowsState[windowsState.length - 1]
+
+  useWorkLinks(visible, route => {
+    const work = windowsState.find(w => w.type === 'work')
+    if (route) openWindow('work', route.project)
+    else if (work) handleCloseWindow(work.id)
+  })
 
   function handleActiveWindow(id: number) {
     setWindows(stack => {
@@ -36,6 +43,7 @@ function useWindows() {
   }
 
   function handleCloseWindow(id: number) {
+    if (windowsState.some(w => w.id === id && w.type === 'work')) recordRoute(null)
     setWindows(stack => stack.filter(w => w.id !== id))
   }
 
@@ -55,6 +63,7 @@ function useWindows() {
   }
 
   function openWindow(type: WindowType, project?: Project) {
+    if (type === 'work') recordRoute({ project })
     const current = [...windowsState].reverse().find(w => w.type === type)
     if (!current) return addWindow(type, project)
     if (type === 'work') {
@@ -72,8 +81,13 @@ function useWindows() {
     setWindows(stack => stack.map(w => w.id === id ? { ...w, [key]: value } : w))
   }
 
+  function resetDesktop() {
+    recordRoute(null)
+    setWindows([{ ...initialWindows()[0], id: nextId++ }])
+  }
+
   return { windowsState, activeWindow, handleActiveWindow, handleCloseWindow, addWindow, openWindow,
-    changeWindowValue, toggleMaximize, resetDesktop: () => setWindows([{ ...initialWindows()[0], id: nextId++ }]) }
+    changeWindowValue, toggleMaximize, resetDesktop }
 }
 
 const DesktopContext = createContext<ReturnType<typeof useWindows> | null>(null)
@@ -84,6 +98,6 @@ export function useDesktopContext() {
   return desktop
 }
 
-export function DesktopProvider({ children }: { children: ReactNode }) {
-  return <DesktopContext.Provider value={useWindows()}>{children}</DesktopContext.Provider>
+export function DesktopProvider({ children, visible }: { children: ReactNode, visible: boolean }) {
+  return <DesktopContext.Provider value={useWindows(visible)}>{children}</DesktopContext.Provider>
 }

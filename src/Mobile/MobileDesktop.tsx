@@ -7,6 +7,7 @@ import mac from './icons/mac.png'
 import tools from './icons/skills.png'
 import notes from './icons/notes.png'
 import github from './icons/github.png'
+import { recordRoute, useWorkLinks } from '../Work/links'
 import { Work } from '../Work/Work'
 import { Notes, useNotes } from './Notes'
 import './MobileDesktop.scss'
@@ -37,7 +38,23 @@ export function MobileDesktop() {
   const bar = useRef<HTMLElement>(null)
   const launcher = useRef<HTMLElement>(null)
 
+  useWorkLinks(true, route => {
+    setPanel('Portfolio')
+    setHome(!route)
+    select(route?.project)
+    setMenu(null)
+    window.scrollTo(0, 0)
+  })
+
+  function showWork(next?: Project) {
+    recordRoute({ project: next })
+    setHome(false)
+    select(next)
+    window.scrollTo(0, 0)
+  }
+
   function open(next: Panel | null) {
+    recordRoute(null)
     setHome(true)
     select(undefined)
     setPanel(next)
@@ -56,8 +73,8 @@ export function MobileDesktop() {
         bar.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus()
         setMenu(null)
       } else if (expanded) setExpanded(false)
-      else if (project) select(undefined)
-      else if (panel === 'Portfolio' && !home) setHome(true)
+      else if (project) showWork()
+      else if (panel === 'Portfolio' && !home) open('Portfolio')
       else {
         launcher.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus()
         setPanel(null)
@@ -141,8 +158,8 @@ export function MobileDesktop() {
               <button aria-label={expanded ? 'Restore window' : 'Zoom window'} onClick={toggleSize}><span /></button>
             </div>
             {panel === 'Portfolio' && (home
-              ? <Start select={next => { setHome(false); select(next); window.scrollTo(0, 0) }} />
-              : <Work project={project} select={next => { select(next); window.scrollTo(0, 0) }} />
+              ? <Start select={showWork} />
+              : <Work project={project} select={showWork} />
             )}
             {panel === 'Skills' && (
               <ul className="skill-list">

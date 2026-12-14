@@ -163,3 +163,25 @@
 
 .desktop .project-list button:hover .project-icon,
 .desktop .project-list a:hover .project-icon { filter: invert(1); }
+
+.study footer {
+  flex-wrap: wrap;
+  .copy-link, .manual-link {
+    border: var(--line) solid black;
+    font: inherit;
+    min-height: var(--target);
+    padding: 0 10px;
+    background: white;
+    color: black;
+  }
+  .copy-link {
+    box-shadow: var(--line) var(--line) black;
+    &:active { color: white; background: black; }
+  }
+  .manual-link {
+    width: 140px;
+    flex: 1;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}

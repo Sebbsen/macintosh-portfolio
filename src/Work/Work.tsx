@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Project, projects } from '../portfolio'
+import { CopyLink } from './CopyLink'
 import { ProjectIcon } from './ProjectIcon'
 import './Work.scss'
 import { ProjectIndex } from './ProjectIndex'
@@ -18,7 +19,7 @@ export function Work({ project, select }: WorkProps) {
     const root = panel.current
     if (!root) return
     root.scrollTop = 0
-    if (project) root.querySelector('h2')?.focus({ preventScroll: true })
+    if (project) root.querySelector<HTMLElement>('.study h2')?.focus({ preventScroll: true })
     else if (last.current) root.querySelector<HTMLButtonElement>('[data-id="' + last.current.id + '"]')?.focus()
     last.current = project
   }, [project])
@@ -56,6 +57,7 @@ export function Work({ project, select }: WorkProps) {
           {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer">
             {project.action || 'Visit site'} ↗
           </a>}
+          <CopyLink key={project.id} project={project} />
         </footer>
         {project.image && <dialog ref={preview} aria-label={project.name} className="preview"
           onKeyDown={event => event.stopPropagation()} onClick={() => preview.current?.close()}>
