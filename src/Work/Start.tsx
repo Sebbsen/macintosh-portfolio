@@ -1,16 +1,22 @@
-import { Project, projects } from '../portfolio'
+import { profile, Project, projects, specialized } from '../portfolio'
 import portrait from '../images/sebastian-gremm-profil.png'
 import './Start.scss'
 
-export function Start({ select }: { select: (project?: Project) => void }) {
+type StartProps = {
+  select: (project?: Project) => void
+  about?: () => void
+}
+
+export function Start({ select, about }: StartProps) {
   return <div className="start">
     <header>
       <img src={portrait} width="52" height="52" alt="" />
       <div>
         <h1>Sebastian Gremm</h1>
-        <p>Frontend developer</p>
-        <p>Web, apps & immersive experiences</p>
+        <p>{profile.role}</p>
+        <p>{profile.headline}</p>
       </div>
+      {specialized && about && <button className="about-link" onClick={about}>About me</button>}
     </header>
     <div className="highlights">
       {projects.slice(0, 3).map(project => (
@@ -18,7 +24,7 @@ export function Start({ select }: { select: (project?: Project) => void }) {
           <img alt="" src={project.image} />
           <span>
             <strong>{project.name}</strong>
-            <span>{project.category} · {project.stack[0]}</span>
+            <span>{profile.captions[project.id] || [project.category, project.stack[0]].join(' · ')}</span>
           </span>
           <span aria-hidden="true">›</span>
         </button>

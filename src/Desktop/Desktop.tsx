@@ -12,7 +12,7 @@ import { NoteContent } from './Windows/NoteContet/NoteContet'
 function Content({ item }: { item: DesktopWindow }) {
   const { openWindow } = useDesktopContext()
   switch (item.type) {
-    case 'home': return <Start select={next => openWindow('work', next)} />
+    case 'home': return <Start about={() => openWindow('about')} select={next => openWindow('work', next)} />
     case 'work': return <Work project={item.project} select={next => openWindow('work', next)} />
     case 'about': return <AboutMeContent />
     case 'note': return <NoteContent defaultText={item.content || ''} id={item.id} />

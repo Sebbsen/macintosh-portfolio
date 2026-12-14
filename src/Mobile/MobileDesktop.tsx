@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Project, skills } from '@/portfolio'
+import { profile, Project, skills, specialized } from '@/portfolio'
 import apple from '@/icons/apple-logo.svg'
 import system from '@/icons/system-icon.svg'
 import { Start } from '../Work/Start'
@@ -161,11 +161,12 @@ export function MobileDesktop() {
               ? <Start select={showWork} />
               : <Work project={project} select={showWork} />
             )}
-            {panel === 'Skills' && (
+            {panel === 'Skills' && <>
+              {specialized && <div className="help-text"><h3>{profile.role}</h3><p>{profile.about}</p></div>}
               <ul className="skill-list">
                 {skills.map(skill => <li key={skill}><img src={system} alt="" />{skill}</li>)}
               </ul>
-            )}
+            </>}
             {panel === 'Notes' && <Notes {...notepad} />}
             {panel === 'Help' && (
               <div className="help-text">

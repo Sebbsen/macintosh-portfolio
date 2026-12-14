@@ -1,3 +1,4 @@
+import { general, profileFor } from './profiles'
 import ruins from './Work/images/ruins.webp'
 import godot from './Work/images/godot.webp'
 import joss from './Work/images/joss.webp'
@@ -21,7 +22,7 @@ export type Project = {
   action?: string
 }
 
-export const projects: Project[] = [
+const catalog: Project[] = [
   {
     id: 'ruins', name: 'Immersive Ruins', category: 'XR', context: 'Bachelor project · 2026',
     stack: ['Unity', 'C#', 'Meta Quest 3'],
@@ -92,4 +93,11 @@ export const projects: Project[] = [
 ]
 
 export const basche = { id: 'basche', name: 'Basche liefert', url: 'https://www.basche-liefert.de/' }
-export const skills = ['HTML', 'CSS', 'Sass', 'Tailwind', 'JavaScript', 'Vue', 'WordPress', 'Pimcore', 'React', 'Flutter', 'Unity', 'Godot']
+
+export const profile = profileFor(location.pathname)
+export const specialized = profile !== general
+export const skills = profile.skills
+
+// All views share the same order, including case navigation and the Mac menu.
+const priority = [...profile.priority, ...catalog.map(project => project.id)]
+export const projects = [...catalog].sort((a, b) => priority.indexOf(a.id) - priority.indexOf(b.id))
