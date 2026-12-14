@@ -1,20 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile, Project, skills, specialized } from '@/portfolio'
+import { Project } from '@/portfolio'
 import apple from '@/icons/apple-logo.svg'
-import system from '@/icons/system-icon.svg'
+import help from '@/icons/help-icon.svg'
+import { MacIcon } from '../Desktop/MacIcon'
+import { AboutMeContent } from '../Desktop/Windows/AboutMeContent/AboutMeContent'
 import { Start } from '../Work/Start'
-import mac from './icons/mac.png'
-import tools from './icons/skills.png'
-import notes from './icons/notes.png'
-import github from './icons/github.png'
 import { recordRoute, useWorkLinks } from '../Work/links'
 import { Work } from '../Work/Work'
 import { Notes, useNotes } from './Notes'
 import './MobileDesktop.scss'
 
-const apps = { Portfolio: mac, Skills: tools, Notes: notes }
-type Panel = keyof typeof apps | 'Help'
-type Menu = 'Apple' | 'File' | 'View'
+const apps = { Home: 'home', About: 'about', Notes: 'notes' } as const
+const titles = { Home: 'Welcome', About: 'About Me', Notes: 'Notes', Portfolio: 'Portfolio', Help: 'Help' }
+type Panel = keyof typeof titles
+type Menu = 'Apple' | 'File' | 'Window'
 const githubUrl = 'https://github.com/Sebbsen'
 
 function Clock() {
@@ -28,39 +27,28 @@ function Clock() {
 }
 
 export function MobileDesktop() {
-  const [home, setHome] = useState(true)
+  const [panel, setPanel] = useState<Panel | null>('Home')
   const [project, select] = useState<Project>()
-  const [panel, setPanel] = useState<Panel | null>('Portfolio')
   const [menu, setMenu] = useState<Menu | null>(null)
   const [expanded, setExpanded] = useState(false)
-  const [classic, setClassic] = useState(false)
+  const [lake, setLake] = useState(false)
   const notepad = useNotes()
   const bar = useRef<HTMLElement>(null)
   const launcher = useRef<HTMLElement>(null)
 
-  useWorkLinks(true, route => {
-    setPanel('Portfolio')
-    setHome(!route)
-    select(route?.project)
+  function display(next: Panel | null, item?: Project) {
+    setPanel(next)
+    select(item)
     setMenu(null)
-    window.scrollTo(0, 0)
-  })
-
-  function showWork(next?: Project) {
-    recordRoute({ project: next })
-    setHome(false)
-    select(next)
+    if (!next) setExpanded(false)
     window.scrollTo(0, 0)
   }
 
-  function open(next: Panel | null) {
-    recordRoute(null)
-    setHome(true)
-    select(undefined)
-    setPanel(next)
-    setMenu(null)
-    setExpanded(false)
-    window.scrollTo(0, 0)
+  useWorkLinks(true, route => display(route ? 'Portfolio' : 'Home', route?.project))
+
+  function open(next: Panel | null, item?: Project) {
+    recordRoute(next === 'Portfolio' ? { project: item } : null)
+    display(next, item)
   }
 
   useEffect(() => {
@@ -73,11 +61,11 @@ export function MobileDesktop() {
         bar.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus()
         setMenu(null)
       } else if (expanded) setExpanded(false)
-      else if (project) showWork()
-      else if (panel === 'Portfolio' && !home) open('Portfolio')
+      else if (project) open('Portfolio')
+      else if (panel === 'Portfolio') open('Home')
       else {
         launcher.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus()
-        setPanel(null)
+        open(null)
       }
     }
     document.addEventListener('pointerdown', dismiss)
@@ -86,13 +74,13 @@ export function MobileDesktop() {
       document.removeEventListener('pointerdown', dismiss)
       document.removeEventListener('keydown', escape)
     }
-  }, [menu, expanded, project, panel, home])
+  }, [menu, expanded, project, panel])
 
   function menuButton(label: Menu) {
     return (
       <button aria-expanded={menu === label} aria-label={label === 'Apple' ? 'Apple menu' : label}
         onClick={() => setMenu(menu === label ? null : label)}>
-        {label === 'Apple' ? <span className="rainbow" style={{ WebkitMaskImage: `url(${apple})`, maskImage: `url(${apple})` }} /> : label}
+        {label === 'Apple' ? <img src={apple} width="18" height="22" alt="" /> : label}
       </button>
     )
   }
@@ -104,34 +92,35 @@ export function MobileDesktop() {
   }
 
   return (
-    <div className={`mobile-desktop${classic ? ' classic' : ''}${expanded ? ' expanded' : ''}`}>
+    <div className={`mobile-desktop${lake ? ' lake' : ''}${expanded ? ' expanded' : ''}`}>
       <header ref={bar} className="system-bar" onBlur={e => {
         if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(null)
       }}>
         {menuButton('Apple')}
         {menuButton('File')}
-        {menuButton('View')}
-        <button onClick={() => open('Help')}>Help</button>
+        {menuButton('Window')}
+        <button aria-pressed={panel === 'Portfolio'} onClick={() => open('Portfolio')}>Portfolio</button>
         <Clock />
-        <button aria-label={panel ? 'Show desktop' : 'Open portfolio'} onClick={() => open(panel ? null : 'Portfolio')}>
-          <img src={system} width="24" height="24" alt="" />
-        </button>
+        <button aria-label="Help" onClick={() => open('Help')}><img src={help} width="24" height="24" alt="" /></button>
         {menu && (
           <div className="system-menu" data-menu={menu}>
             {menu === 'Apple' && <>
-              <button onClick={() => open('Portfolio')}>Portfolio</button>
-              <button onClick={() => open('Skills')}>Skills</button>
-              <button onClick={() => open('Notes')}>Notes</button>
+              <button onClick={() => open('Home')}>Home</button>
+              <button onClick={() => open('About')}>About Me</button>
+              <button onClick={() => open('Help')}>Using this Mac</button>
               <a href={githubUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMenu(null)}>GitHub ↗</a>
             </>}
             {menu === 'File' && <>
               <button onClick={() => { notepad.add(); open('Notes') }}>New Note</button>
               <button disabled={!panel} onClick={() => open(null)}>Close Window</button>
             </>}
-            {menu === 'View' && <>
+            {menu === 'Window' && <>
               <button disabled={!panel} onClick={toggleSize}>{expanded ? 'Restore' : 'Zoom'} Window</button>
-              <button onClick={() => { setClassic(!classic); setMenu(null) }}>
-                {classic ? 'Lake' : 'Classic'} Wallpaper
+              <button onClick={() => open('Home')}>Welcome</button>
+              <button onClick={() => open('About')}>About Me</button>
+              <button onClick={() => open('Notes')}>Notes</button>
+              <button onClick={() => { setLake(!lake); setMenu(null) }}>
+                {lake ? 'Classic' : 'Lake'} Wallpaper
               </button>
             </>}
           </div>
@@ -141,12 +130,12 @@ export function MobileDesktop() {
         <nav ref={launcher} className="launcher" aria-label="Applications" hidden={expanded}>
           {(Object.keys(apps) as (keyof typeof apps)[]).map(name => (
             <button key={name} onClick={() => open(name)} aria-pressed={name === panel}>
-              <img src={apps[name]} alt="" />
+              <MacIcon name={apps[name]} />
               <span>{name}</span>
             </button>
           ))}
           <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
-            <img src={github} alt="" />
+            <MacIcon name="github" />
             <span>GitHub</span>
           </a>
         </nav>
@@ -154,26 +143,19 @@ export function MobileDesktop() {
           <section className="mobile-window" aria-labelledby="window-name">
             <div className="title-bar">
               <button aria-label="Close window" onClick={() => open(null)}><span /></button>
-              <h2 id="window-name" aria-live="polite">{panel}</h2>
+              <h2 id="window-name" aria-live="polite">{titles[panel]}</h2>
               <button aria-label={expanded ? 'Restore window' : 'Zoom window'} onClick={toggleSize}><span /></button>
             </div>
-            {panel === 'Portfolio' && (home
-              ? <Start select={showWork} />
-              : <Work project={project} select={showWork} />
-            )}
-            {panel === 'Skills' && <>
-              {specialized && <div className="help-text"><h3>{profile.role}</h3><p>{profile.about}</p></div>}
-              <ul className="skill-list">
-                {skills.map(skill => <li key={skill}><img src={system} alt="" />{skill}</li>)}
-              </ul>
-            </>}
+            {panel === 'Home' && <Start select={item => open('Portfolio', item)} />}
+            {panel === 'Portfolio' && <Work project={project} select={item => open('Portfolio', item)} />}
+            {panel === 'About' && <AboutMeContent />}
             {panel === 'Notes' && <Notes {...notepad} />}
             {panel === 'Help' && (
               <div className="help-text">
                 <h3>Using this Mac</h3>
-                <p>Tap an icon to open it. Tap a project to read its story. Links marked ↗ open in a new tab.</p>
-                <p>The left square closes the window. The right one zooms in or out.</p>
-                <p>Use File to create a note or View to change the wallpaper.</p>
+                <p>Tap About for my background and skills. Portfolio opens all projects. Tap a project picture to enlarge it.</p>
+                <p>The left square closes the window. The right one zooms in or out. Use Window to switch apps or change the wallpaper.</p>
+                <p>Use File to create a note. Links marked ↗ open in a new tab.</p>
               </div>
             )}
           </section>
