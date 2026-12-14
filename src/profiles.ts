@@ -36,7 +36,7 @@ export const profiles: Record<string, Profile> = {
   },
   SD: {
     role: 'Software Developer',
-    headline: 'C# & .NET · Java · 3 years in agile teams',
+    headline: 'C# & .NET · Java · 3\u00a0years in agile teams',
     about: 'I spent three years in agile frontend teams at u+i interact, defining APIs with backend developers and reviewing code. At university I worked on a C#/.NET backend for two semesters. In Java I studied OOP, design patterns and parallel programming.',
     skills: ['C#', '.NET', 'Java', 'SQL', 'Python', 'Git', 'Docker', 'REST APIs', 'TypeScript', 'JavaScript', 'Dart', 'Unity'],
     priority: ['ruins', 'dotnet', 'python', 'joss', 'blockly', 'godot', 'words'],

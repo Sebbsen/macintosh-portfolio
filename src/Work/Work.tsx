@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
+import { ProjectPreview } from './ProjectPreview'
 import { Project, projects } from '../portfolio'
 import { CopyLink } from './CopyLink'
 import { ProjectIcon } from './ProjectIcon'
@@ -6,30 +7,45 @@ import './Work.scss'
 import { ProjectIndex } from './ProjectIndex'
 
 type WorkProps = {
+  compact?: boolean
   project?: Project
   select: (project?: Project) => void
 }
 
-export function Work({ project, select }: WorkProps) {
+export function Work({ compact, project, select }: WorkProps) {
   const panel = useRef<HTMLDivElement>(null)
-  const preview = useRef<HTMLDialogElement & { showModal(): void, close(): void }>(null)
   const last = useRef<Project>()
+  const listOffset = useRef(0)
+  const selectedRow = useRef<Project>()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = panel.current
     if (!root) return
     root.scrollTop = 0
     if (project) root.querySelector<HTMLElement>('.study h2')?.focus({ preventScroll: true })
-    else if (last.current) root.querySelector<HTMLButtonElement>('[data-id="' + last.current.id + '"]')?.focus()
+    else if (last.current) {
+      const item = compact ? selectedRow.current : last.current
+      const row = item && root.querySelector<HTMLButtonElement>('[data-id="' + item.id + '"]')
+      if (compact) window.scrollTo(0, listOffset.current)
+      row?.focus({ preventScroll: !!compact })
+    }
     last.current = project
-  }, [project])
+  }, [project, compact])
+
+  function openFromList(item: Project) {
+    if (compact) {
+      selectedRow.current = item
+      listOffset.current = window.scrollY
+    }
+    select(item)
+  }
 
   const index = project ? projects.indexOf(project) : -1
   const next = projects[(index + 1) % projects.length]
   const previous = projects[(index + projects.length - 1) % projects.length]
 
   return <div className="work" ref={panel}>
-    <ProjectIndex select={select} hidden={!!project} />
+    <ProjectIndex select={openFromList} hidden={!!project} />
     {project && <>
       <nav className="work-toolbar" aria-label="Browse projects">
         <button onClick={() => select()}>‹ All work</button>
@@ -45,10 +61,8 @@ export function Work({ project, select }: WorkProps) {
             <p>{project.context}</p>
           </div>
         </header>
-        {project.image && <button className="shot" onClick={() => preview.current?.showModal()} aria-label="Enlarge preview">
-          <img src={project.image} alt={project.alt} />
-          <span aria-hidden="true">+</span>
-        </button>}
+        {project.image && <ProjectPreview key={project.id} name={project.name} src={project.image}
+          alt={project.alt} compact={compact} />}
         <div className="story">
           <p>{project.story}</p>
           <p className="stack">{project.stack.join(' · ')}</p>
@@ -59,11 +73,6 @@ export function Work({ project, select }: WorkProps) {
           </a>}
           <CopyLink key={project.id} project={project} />
         </footer>
-        {project.image && <dialog ref={preview} aria-label={project.name} className="preview"
-          onKeyDown={event => event.stopPropagation()} onClick={() => preview.current?.close()}>
-          <button>Close preview ×</button>
-          <img src={project.image} alt={project.alt} />
-        </dialog>}
       </article>
     </>}
   </div>

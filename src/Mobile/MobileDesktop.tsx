@@ -147,13 +147,13 @@ export function MobileDesktop() {
               <button aria-label={expanded ? 'Restore window' : 'Zoom window'} onClick={toggleSize}><span /></button>
             </div>
             {panel === 'Home' && <Start select={item => open('Portfolio', item)} />}
-            {panel === 'Portfolio' && <Work project={project} select={item => open('Portfolio', item)} />}
+            {panel === 'Portfolio' && <Work compact project={project} select={item => open('Portfolio', item)} />}
             {panel === 'About' && <AboutMeContent />}
             {panel === 'Notes' && <Notes {...notepad} />}
             {panel === 'Help' && (
               <div className="help-text">
                 <h3>Using this Mac</h3>
-                <p>Tap About for my background and skills. Portfolio opens all projects. Tap a project picture to enlarge it.</p>
+                <p>Tap About for my background and skills. Portfolio opens all projects. Tap a picture, then Actual size to explore the details.</p>
                 <p>The left square closes the window. The right one zooms in or out. Use Window to switch apps or change the wallpaper.</p>
                 <p>Use File to create a note. Links marked ↗ open in a new tab.</p>
               </div>

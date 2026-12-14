@@ -75,3 +75,10 @@
 }
 
 .work .project-list button:has(small) { min-height: 55px; }
+
+@media (min-width: 720px) {
+  .mobile-desktop .work .filters {
+    grid-template-columns: minmax(246px, 1.1fr) minmax(0, 1fr);
+    padding-block: 8px;
+  }
+}
