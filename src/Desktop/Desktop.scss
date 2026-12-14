@@ -27,7 +27,7 @@
     width: 70px;
     display: grid;
     gap: 18px;
-    button, a {
+    button {
         display: grid;
         gap: 5px;
         justify-items: center;
@@ -39,18 +39,19 @@
         text-decoration: none;
         color: black;
         cursor: pointer;
-        img { width: 36px; image-rendering: pixelated; }
+        svg { filter: drop-shadow(1px 1px black); }
         span { background: white; padding: 1px 5px; }
-        &:hover span, &:focus-visible span { background: black; color: white; }
+        &[aria-pressed=true] svg { filter: invert(1); }
+        &[aria-pressed=true] span, &:focus-visible span { background: black; color: white; }
     }
 }
 
 .desktop--focus {
     margin: 0;
     box-shadow: 0 0 0 5px #0e1016, 0 0 0 6px #505364;
-    background: #61bbd4 url('../images/alpine-lake.png') center bottom / cover;
-    image-rendering: pixelated;
-    .shot img, .preview img { image-rendering: auto; }
+    background: #4a8383;
+    background-image: repeating-conic-gradient(#356f70 0 25%, transparent 0 50%);
+    background-size: 2px 2px;
 }
 
 .nav .focus-toggle {

@@ -1,17 +1,27 @@
+import { useState } from 'react'
 import { useDesktopContext } from '../DesktopContext'
-import mac from '../Mobile/icons/mac.png'
-import skills from '../Mobile/icons/skills.png'
-import notes from '../Mobile/icons/notes.png'
-import github from '../Mobile/icons/github.png'
+import { MacIcon } from './MacIcon'
 
 export function Shortcuts() {
   const { openWindow } = useDesktopContext()
-  return <nav className="shortcuts" aria-label="Applications">
-    <button onClick={() => openWindow('home')}><img src={mac} alt="" /><span>Home</span></button>
-    <button onClick={() => openWindow('about')}><img src={skills} alt="" /><span>About</span></button>
-    <button onClick={() => openWindow('note')}><img src={notes} alt="" /><span>Notes</span></button>
-    <a target="_blank" rel="noopener noreferrer" href="https://github.com/Sebbsen">
-      <img src={github} alt="" /><span>GitHub</span>
-    </a>
+  const [selected, select] = useState('')
+  const apps = [
+    { id: 'home', title: 'Home', open: () => openWindow('home') },
+    { id: 'about', title: 'About', open: () => openWindow('about') },
+    { id: 'note', title: 'Notes', open: () => openWindow('note') },
+    { id: 'github', title: 'GitHub', open: () => window.open('https://github.com/Sebbsen', '_blank', 'noopener,noreferrer') },
+  ] as const
+
+  return <nav className="shortcuts" aria-label="Applications" onBlur={() => select('')}>
+    {apps.map(app =>
+      <button key={app.id} aria-pressed={selected === app.id} title={'Double-click to open ' + app.title}
+        onClick={event => {
+          if (event.detail === 1) select(app.id)
+          else if (event.detail <= 2) { select(''); app.open() }
+        }}>
+        <MacIcon name={app.id === 'note' ? 'notes' : app.id} />
+        <span>{app.title}</span>
+      </button>
+    )}
   </nav>
 }

@@ -68,3 +68,9 @@
   button { padding-inline: var(--gap); }
   header p { font-size: 16px; }
 }
+
+.desktop .start {
+  header { background: white; }
+  button:hover, button:active { background: black; }
+  .browse:hover { background: #333; }
+}

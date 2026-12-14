@@ -89,7 +89,7 @@
     gap: var(--gap);
     grid-column: 1 / -1;
     p { color: #464555; }
-    .project-icon { width: 36px; height: 36px; }
+    .project-icon { width: 32px; height: 32px; }
   }
 
   .story { user-select: text; -webkit-user-select: text; }
@@ -160,3 +160,6 @@
   .study .shot img { image-rendering: auto; }
   .preview img { image-rendering: auto; }
 }
+
+.desktop .project-list button:hover .project-icon,
+.desktop .project-list a:hover .project-icon { filter: invert(1); }

@@ -1,53 +1,23 @@
-import alcina from '../Mobile/icons/alcina.png'
-import bette from '../Mobile/icons/bette.png'
-import audi from '../Mobile/icons/audi.png'
-import basche from '../Mobile/icons/basche.png'
-
-const icons: Record<string, string> = { alcina, bette, audi, basche }
-const ink = '#16142c'
-
-const drawings: Record<string, JSX.Element> = {
-  ruins: <>
-    <path fill={ink} d="M7 0h2v1h2v1h2v1h2v1h1v3h-2v6h2v3H0v-3h2V7H0V4h1V3h2V2h2V1h2z"/>
-    <path fill="#ed9846" d="M7 1h2v1h2v1h2v1H3V3h2V2h2zM1 5h14v1H1zM1 14h14v1H1z"/>
-    <path fill="#ffe5ae" d="M3 7h2v6H3zM7 7h2v6H7zM11 7h2v6h-2z"/>
-    <path fill="#fff" d="M3 7h1v6H3zM7 7h1v6H7zM11 7h1v6h-1zM1 5h12v1H1z"/>
-  </>,
-  godot: <>
-    <path fill={ink} d="M4 1h8v2h2v2h1v7h-2v2h-2v1H4v-1H2v-2H1V5h1V3h2z"/>
-    <path fill="#fb5359" d="M5 2h6v2h2v1h1v6h-2v2h-2v1H5v-1H3v-2H2V5h1V4h2z"/>
-    <path fill="#ffcf4c" d="M7 2h2v12H7zM2 7h12v2H2z"/>
-    <path fill={ink} d="M5 5h6v6H5z"/><path fill="#fff" d="M6 6h4v4H6zM3 4h2v2H3z"/>
-  </>,
-  joss: <>
-    <path fill={ink} d="M1 5h1V3h3v3h6V3h3v2h1v1h1v4h-1v1h-1v2h-3v-3H5v3H2v-2H1v-1H0V6h1z"/>
-    <path fill="#8876e8" d="M3 4h1v8H3zM12 4h1v8h-1zM1 7h1v2H1zM14 7h1v2h-1z"/>
-    <path fill="#fff" d="M5 7h6v1H5zM3 4h1v3H3zM12 4h1v3h-1z"/>
-  </>,
-  words: <>
-    <path fill={ink} d="M0 2h7v1h2V2h7v12H9v1H7v-1H0z"/>
-    <path fill="#5ed5ad" d="M1 3h5v1h1v9H1zM9 4h1V3h5v10H9z"/>
-    <path fill="white" d="M1 3h5v1h1v8H1zM9 4h1V3h5v9H9z"/>
-    <path fill="#376aca" d="M2 5h4v1H2zM2 7h3v1H2zM10 5h4v1h-4zM10 7h3v1h-3z"/>
-  </>,
-  kolkhorst: <>
-    <path fill={ink} d="M7 0h2v2h1v2h2v2h1v2h1v5h-2v2h-2v1H6v-1H4v-2H2V8h1V6h1V4h2V2h1z"/>
-    <path fill="#3792ed" d="M7 3h2v2h2v2h1v2h1v3h-2v2H5v-2H3V9h1V7h1V5h2z"/>
-    <path fill="white" d="M5 8h1v3H5zM6 11h2v1H6z"/>
-  </>,
-  transport: <>
-    <path fill={ink} d="M0 3h10v3h4v2h2v5h-2v2h-3v-2H5v2H2v-2H0z"/>
-    <path fill="#ff8d33" d="M1 4h8v6H1zM11 7h2v2h2v3h-1v-1h-3z"/>
-    <path fill="white" d="M1 4h8v1H1zM11 7h2v2h-2zM3 12h1v2H3zM12 12h1v2h-1z"/>
-  </>,
-  varrel: <>
-    <path fill={ink} d="M4 1h8v1h2v2h1v8h-1v2h-2v1H4v-1H2v-2H1V4h1V2h2z"/>
-    <path fill="white" d="M5 2h6v2h2v1h1v6h-2v2h-1v1H5v-1H4v-2H2V5h1V4h2z"/>
-    <path fill={ink} d="M7 5h2v1h2v3h-1v2H6V9H5V6h2zM7 2h2v2H7zM2 5h2v2H2zM12 5h2v2h-2zM4 11h2v2H4zM10 11h2v2h-2z"/>
-  </>,
+// Each project has a small black-and-white stamp on a folded Finder document.
+const stamps: Record<string, string> = {
+  ruins: 'M6 0h4v1h2v1h2v1h2v2H0V3h2V2h2V1h2zM1 6h2v7H1zM5 6h2v7H5zM9 6h2v7H9zM13 6h2v7h-2zM0 14h16v2H0z',
+  godot: 'M4 1h8v1h2v2h1v8h-1v2h-2v1H4v-1H2v-2H1V4h1V2h2zM5 2v1H3v2H2v6h1v2h2v1h6v-1h2v-2h1V5h-1V3h-2V2zM7 3h2v3H7zM7 10h2v3H7zM3 7h3v2H3zM10 7h3v2h-3zM6 6h4v4H6z',
+  joss: 'M0 6h1V5h1V3h2v10H2v-2H1v-1H0zM5 7h6v2H5zM12 3h2v2h1v1h1v4h-1v1h-1v2h-2z',
+  alcina: 'M6 1h4v3H6zM7 4h2v2h3v1h2v8H2V7h2V6h3zM3 8v6h10V8zM5 9h6v4H5z',
+  bette: 'M1 7V2h1V1h3v1h1v2H4V2H3v5h13v2h-1v3h-2v1h1v2h-2v-2H4v2H2v-2h1v-1H1V9H0V7zM2 9v2h12V9z',
+  audi: 'M2 2h4v1h1v1h2V3h1V2h4v1h1v1h1v5h-2v2h-2v2h-2v2H6v-2H4v-2H2V9H0V4h1V3h1zM7 5v2H5v2h2v2h2V9h2V7H9V5z',
+  words: 'M0 2h7v1h2V2h7v12H9v1H7v-1H0zM1 3v10h6V4H6V3zM10 3v1H9v9h6V3zM2 6h4v1H2zM2 9h3v1H2zM10 6h4v1h-4zM10 9h3v1h-3z',
+  kolkhorst: 'M7 0h2v2h1v2h2v2h1v2h1v5h-2v2h-2v1H6v-1H4v-2H2V8h1V6h1V4h2V2h1zM4 8v4h1v1h2v-1H6v-1H5V8z',
+  transport: 'M0 3h10v3h4v2h2v5h-2v2h-3v-2H5v2H2v-2H0zM1 4v5h8V4zM11 7v2h3V8h-1V7z',
+  varrel: 'M4 1h8v1h2v2h1v8h-1v2h-2v1H4v-1H2v-2H1V4h1V2h2zM5 2v2H3v2H2v5h2v2h2v1h4v-1h2v-2h2V6h-1V4h-2V2H9v2H7V2zM7 5h2v1h2v3h-1v2H6V9H5V6h2z',
+  basche: 'M0 4h2V3h3V2h6v1h3v1h2v9h-3v1h-3v1H6v-1H3v-1H0zM2 5l6 2 6-2-6-2zM9 8v6l6-2V6z',
 }
 
 export function ProjectIcon({ id }: { id: string }) {
-  return icons[id] ? <img className="project-icon" src={icons[id]} alt="" /> :
-    <svg className="project-icon" aria-hidden="true" viewBox="0 0 16 16" shapeRendering="crispEdges">{drawings[id]}</svg>
+  return <svg className="project-icon" aria-hidden="true" viewBox="0 0 24 24" shapeRendering="crispEdges">
+    <path d="M2 0h15v1h1v1h1v1h1v1h1v1h1v18h-1v1H2z"/>
+    <path fill="white" d="M3 1h13v5h5v16H3z"/>
+    <path fill="#aaa" d="M17 2h1v1h1v1h1v1h-3zM3 22h18v1H3z"/>
+    <path transform="translate(4 6)" fillRule="evenodd" d={stamps[id]} />
+  </svg>
 }
