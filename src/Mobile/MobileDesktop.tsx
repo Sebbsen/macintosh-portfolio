@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Project, skills } from '@/portfolio'
 import apple from '@/icons/apple-logo.svg'
 import system from '@/icons/system-icon.svg'
-import portrait from '@/images/sebastian-gremm-profil.png'
+import { Start } from '../Work/Start'
 import mac from './icons/mac.png'
 import tools from './icons/skills.png'
 import notes from './icons/notes.png'
@@ -26,21 +26,8 @@ function Clock() {
   return <time dateTime={time}>{time}</time>
 }
 
-function Profile() {
-  return (
-    <>
-      <div className="profile">
-        <img src={portrait} width="74" height="74" alt="" />
-        <div>
-          <h1>Sebastian Gremm</h1>
-          <p>Frontend Developer<br />since 2019</p>
-        </div>
-      </div>
-    </>
-  )
-}
-
 export function MobileDesktop() {
+  const [home, setHome] = useState(true)
   const [project, select] = useState<Project>()
   const [panel, setPanel] = useState<Panel | null>('Portfolio')
   const [menu, setMenu] = useState<Menu | null>(null)
@@ -51,6 +38,7 @@ export function MobileDesktop() {
   const launcher = useRef<HTMLElement>(null)
 
   function open(next: Panel | null) {
+    setHome(true)
     select(undefined)
     setPanel(next)
     setMenu(null)
@@ -69,6 +57,7 @@ export function MobileDesktop() {
         setMenu(null)
       } else if (expanded) setExpanded(false)
       else if (project) select(undefined)
+      else if (panel === 'Portfolio' && !home) setHome(true)
       else {
         launcher.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus()
         setPanel(null)
@@ -80,7 +69,7 @@ export function MobileDesktop() {
       document.removeEventListener('pointerdown', dismiss)
       document.removeEventListener('keydown', escape)
     }
-  }, [menu, expanded, project])
+  }, [menu, expanded, project, panel, home])
 
   function menuButton(label: Menu) {
     return (
@@ -151,10 +140,10 @@ export function MobileDesktop() {
               <h2 id="window-name" aria-live="polite">{panel}</h2>
               <button aria-label={expanded ? 'Restore window' : 'Zoom window'} onClick={toggleSize}><span /></button>
             </div>
-            {panel === 'Portfolio' && <>
-              {!project && <Profile />}
-              <Work project={project} select={next => { select(next); window.scrollTo(0, 0) }} />
-            </>}
+            {panel === 'Portfolio' && (home
+              ? <Start select={next => { setHome(false); select(next); window.scrollTo(0, 0) }} />
+              : <Work project={project} select={next => { select(next); window.scrollTo(0, 0) }} />
+            )}
             {panel === 'Skills' && (
               <ul className="skill-list">
                 {skills.map(skill => <li key={skill}><img src={system} alt="" />{skill}</li>)}

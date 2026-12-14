@@ -1,5 +1,7 @@
 import { useRef } from "react";
 import './Desktop.scss'
+import { Start } from '../Work/Start'
+import { Shortcuts } from './Shortcuts'
 import { Work } from '../Work/Work'
 
 import { useDesktopContext } from "../DesktopContext";
@@ -20,12 +22,15 @@ export const Desktop = () => {
             </header>
             <main ref={desktopMainRef} className="desktop__main">
 
+                <Shortcuts />
                 {windowsState.map((singleWindow, index) => {
                     const zIndex = index + 1;
                     const {type, id, title, content, defaultPosition, width, height, project} = singleWindow;
                     let windowElement;
                     let editable = false;
-                    if (type === 'work') {
+                    if (type === 'home') {
+                        windowElement = <Start select={next => openWindow('work', next)} />
+                    } else if (type === 'work') {
                         windowElement = <Work project={project} select={next => openWindow('work', next)} />
                     } else if (type === 'note') {
                         windowElement = <NoteContent defaultText={content || ''} id={id} />

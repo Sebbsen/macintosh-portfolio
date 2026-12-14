@@ -34,7 +34,7 @@
 
   img { image-rendering: pixelated; }
   h1, h2, h3, p { margin: 0; }
-  button, a {
+  :where(button, a) {
     padding: 0;
     color: inherit;
     border: 0;
@@ -182,24 +182,6 @@
   }
 }
 
-.profile {
-  display: flex;
-  align-items: center;
-  gap: var(--pad);
-  padding: clamp(16px, 2.8vh, 28px) var(--pad);
-  img {
-    width: clamp(58px, 19vw, 86px);
-    height: auto;
-    border: 2px solid;
-    box-shadow: 2px 2px black;
-  }
-  h1 {
-    @include chicago(clamp(12px, 3.85vw, 19px));
-    margin-bottom: 7px;
-  }
-  p { line-height: 1.15; }
-}
-
 .skill-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -263,14 +245,11 @@
   .system-bar { font-size: 10px; }
   .system-bar > button { padding: 0 7px; }
   .launcher:not([hidden]) button, .launcher:not([hidden]) a { font-size: 9px; }
-  .profile { gap: 12px; padding-inline: 12px; }
-  .profile p, .skill-list { font-size: 16px; }
+  .skill-list { font-size: 16px; }
 }
 
 @media (max-height: 740px) {
   .mobile-desktop { --gap: 16px; }
-  .profile { padding-block: 14px; }
-  .profile img { width: min(18vw, 68px); }
   .project-list a { min-height: 48px; }
 }
 
@@ -303,12 +282,5 @@
         img { width: clamp(30px, 10vh, 44px); height: auto; }
       }
     }
-    .profile {
-      padding-block: clamp(6px, 6vh - 13px, 16px);
-      img { width: clamp(54px, 16vh, 70px); }
-      h1 { margin-bottom: 2px; font-size: 15px; }
-      p { font-size: 16px; }
-    }
-    .work-heading { min-height: 32px; }
   }
 }

@@ -19,3 +19,28 @@
         overflow: hidden;
     }
 }
+
+.shortcuts {
+    position: absolute;
+    top: 21px;
+    right: 12px;
+    width: 70px;
+    display: grid;
+    gap: 18px;
+    button, a {
+        display: grid;
+        gap: 5px;
+        justify-items: center;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        font: normal 9px/1.5 $font-headline;
+        letter-spacing: .04em;
+        text-decoration: none;
+        color: black;
+        cursor: pointer;
+        img { width: 36px; image-rendering: pixelated; }
+        span { background: white; padding: 1px 5px; }
+        &:hover span, &:focus-visible span { background: black; color: white; }
+    }
+}

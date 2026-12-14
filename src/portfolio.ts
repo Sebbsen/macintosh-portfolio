@@ -92,4 +92,4 @@ export const projects: Project[] = [
 ]
 
 export const basche = { id: 'basche', name: 'Basche liefert', url: 'https://www.basche-liefert.de/' }
-export const skills = ['HTML', 'CSS', 'Sass', 'Tailwind', 'JavaScript', 'Vue', 'WordPress', 'Pimcore']
+export const skills = ['HTML', 'CSS', 'Sass', 'Tailwind', 'JavaScript', 'Vue', 'WordPress', 'Pimcore', 'React', 'Flutter', 'Unity', 'Godot']

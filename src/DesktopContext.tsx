@@ -1,7 +1,7 @@
 import { createContext, ReactNode, useContext, useState } from 'react'
 import type { Project } from './portfolio'
 
-type WindowType = 'note' | 'about' | 'work'
+type WindowType = 'home' | 'note' | 'about' | 'work'
 type DesktopWindow = {
   id: number
   type: WindowType
@@ -13,12 +13,10 @@ type DesktopWindow = {
   project?: Project
 }
 
+const home = { title: 'Welcome', defaultPosition: { x: 19, y: 21 }, width: '382px' }
+
 function initialWindows(): DesktopWindow[] {
-  return [
-    { type: 'note', id: 1, title: 'Note - Todos', content: '- <s>Add DragDrop</s> <br />- <s>Add Note</s> <br />- <s>Add About Me</s> <br />- Implement game <br />- Add 3D model <br />- Safe state local',
-      defaultPosition: { x: 31, y: 24 }, width: '190px', height: '145px' },
-    { type: 'about', id: 2, title: 'About Me', defaultPosition: { x: 95, y: 95 }, width: '375px' },
-  ]
+  return [{ type: 'home', id: 1, ...home }]
 }
 
 let nextId = 3
@@ -45,8 +43,9 @@ function useWindows() {
     setWindows(stack => {
       const offset = (stack.length % 8) * 12
       const defaults = {
+        home,
         work: { title: 'Portfolio', width: '460px', height: '294px', defaultPosition: { x: 17, y: 12 } },
-        about: { title: 'About Me', width: '375px', defaultPosition: { x: 60, y: 50 } },
+        about: { title: 'About Me', width: '375px', defaultPosition: { x: 38, y: 26 } },
         note: { title: 'My Note', width: '190px', height: '145px', content: '', defaultPosition: { x: 30 + offset, y: 18 + offset } },
       }
       return [...stack, { id, type, project, ...defaults[type] }]
