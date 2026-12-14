@@ -1,5 +1,8 @@
 // Each project has a small black-and-white stamp on a folded Finder document.
 const stamps: Record<string, string> = {
+  dotnet: 'M5 1h2L6 5h4l1-4h2l-1 4h3v2h-4l-1 3h4v2h-4l-1 4H7l1-4H4l-1 4H1l1-4H0v-2h3l1-3H1V5h3zM6 7l-1 3h3l1-3z',
+  python: 'M0 1h16v14H0zM1 4v10h14V4zM3 5h1v1h1v1h1v1h1v1H6v1H5v1H4v1H3v-2h1V9h1V8H4V7H3zM8 11h5v1H8z',
+  blockly: 'M0 2h3V0h3v2h4v3h2v3h-2v3H6V9H3v2H0zM1 3v5h8V3zM4 10h1v2h6V9h2V6h3v10H4v-3H2v-1h2z',
   ruins: 'M6 0h4v1h2v1h2v1h2v2H0V3h2V2h2V1h2zM1 6h2v7H1zM5 6h2v7H5zM9 6h2v7H9zM13 6h2v7h-2zM0 14h16v2H0z',
   godot: 'M4 1h8v1h2v2h1v8h-1v2h-2v1H4v-1H2v-2H1V4h1V2h2zM5 2v1H3v2H2v6h1v2h2v1h6v-1h2v-2h1V5h-1V3h-2V2zM7 3h2v3H7zM7 10h2v3H7zM3 7h3v2H3zM10 7h3v2h-3zM6 6h4v4H6z',
   joss: 'M0 6h1V5h1V3h2v10H2v-2H1v-1H0zM5 7h6v2H5zM12 3h2v2h1v1h1v4h-1v1h-1v2h-2z',

@@ -5,6 +5,7 @@ export type Profile = {
   skills: string[]
   priority: string[]
   captions: Record<string, string>
+  stories?: Record<string, string>
 }
 
 export const general: Profile = {
@@ -17,6 +18,21 @@ export const general: Profile = {
 }
 
 export const profiles: Record<string, Profile> = {
+  SD: {
+    role: 'Software Developer',
+    headline: 'C# & .NET · Java · 3 years in agile teams',
+    about: 'I spent three years in agile frontend teams at u+i interact, defining APIs with backend developers and reviewing code. At university I worked on a C#/.NET backend for two semesters. In Java I studied OOP, design patterns and parallel programming.',
+    skills: ['C#', '.NET', 'Java', 'SQL', 'Python', 'Git', 'Docker', 'REST APIs', 'TypeScript', 'JavaScript', 'Dart', 'Unity'],
+    priority: ['ruins', 'dotnet', 'python', 'joss', 'blockly', 'godot', 'words'],
+    captions: {
+      ruins: 'AR prototype · C# & Unity',
+      dotnet: '.NET · Entity Framework',
+      python: 'Automated solution checks',
+    },
+    stories: {
+      ruins: 'I built a Unity prototype in C# for the Meta Quest 3. A portal takes visitors into a point cloud model of a Roman temple. The prototype uses GPU compute shaders and spatial audio.',
+    },
+  },
   FE: {
     role: 'Frontend Developer',
     headline: '3 years at u+i interact · Freelance web work',

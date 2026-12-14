@@ -42,6 +42,11 @@
   button, a { min-height: 36px; }
 }
 
+// Keep seven rows plus the filters inside the original 294px work window.
+.desktop .work .project-list:has(li:nth-child(13)) {
+  button, a { min-height: 31px; }
+}
+
 .work .no-results {
   padding: 28px;
   text-align: center;

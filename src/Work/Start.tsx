@@ -1,5 +1,6 @@
 import { profile, Project, projects, specialized } from '../portfolio'
 import portrait from '../images/sebastian-gremm-profil.png'
+import { ProjectIcon } from './ProjectIcon'
 import './Start.scss'
 
 type StartProps = {
@@ -21,7 +22,8 @@ export function Start({ select, about }: StartProps) {
     <div className="highlights">
       {projects.slice(0, 3).map(project => (
         <button key={project.id} onClick={() => select(project)}>
-          <img alt="" src={project.image} />
+          {project.image ? <img alt="" src={project.image} /> :
+            <span className="file-thumb"><ProjectIcon id={project.id} /></span>}
           <span>
             <strong>{project.name}</strong>
             <span>{profile.captions[project.id] || [project.category, project.stack[0]].join(' · ')}</span>

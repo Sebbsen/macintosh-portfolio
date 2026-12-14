@@ -92,6 +92,25 @@ const catalog: Project[] = [
   },
 ]
 
+// These are descriptive titles. The university projects have no public builds.
+const universityProjects: Project[] = [
+  {
+    id: 'dotnet', name: 'C# Backend', category: 'App', context: 'University project · Two semesters',
+    stack: ['C#', '.NET', 'Entity Framework'],
+    story: 'I spent two semesters contributing to a university project’s backend in C# and .NET. Our team also used Entity Framework. I later used C# in Unity for my AR project, Immersive Ruins.',
+  },
+  {
+    id: 'python', name: 'Python Editor', category: 'App', context: 'Hochschule Hannover · 2024–26',
+    stack: ['Python', 'Moodle'],
+    story: 'I built a browser-based Python editor for a self-paced Moodle course. Students could write a solution, submit it and have it checked automatically while working through the exercises.',
+  },
+  {
+    id: 'blockly', name: 'Blockly Challenges', category: 'Game', context: 'Hochschule Hannover · 2024–26',
+    stack: ['Blockly', 'Moodle'],
+    story: 'I built a game-based editor where students solve coding puzzles by dragging blocks into place. Players can try ideas freely. Several quick presses of Run trigger a hint when they get stuck.',
+  },
+]
+
 export const basche = { id: 'basche', name: 'Basche liefert', url: 'https://www.basche-liefert.de/' }
 
 export const profile = profileFor(location.pathname)
@@ -99,5 +118,8 @@ export const specialized = profile !== general
 export const skills = profile.skills
 
 // All views share the same order, including case navigation and the Mac menu.
-const priority = [...profile.priority, ...catalog.map(project => project.id)]
-export const projects = [...catalog].sort((a, b) => priority.indexOf(a.id) - priority.indexOf(b.id))
+const selection = specialized ? [...catalog, ...universityProjects] : catalog
+const priority = [...profile.priority, ...selection.map(project => project.id)]
+export const projects = selection
+  .map(project => ({ ...project, story: profile.stories?.[project.id] ?? project.story }))
+  .sort((a, b) => priority.indexOf(a.id) - priority.indexOf(b.id))

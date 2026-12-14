@@ -46,6 +46,15 @@
   button + button { border-top: 1px solid #bcbcbc; }
   .highlights {
     img { width: var(--thumb); aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid black; image-rendering: auto; }
+    .file-thumb {
+      display: grid;
+      place-items: center;
+      flex: 0 0 var(--thumb);
+      aspect-ratio: 16 / 9;
+      border: 1px solid black;
+      background: repeating-conic-gradient(#bbb 0 25%, white 0 50%) 0 0 / 2px 2px;
+      svg { width: 32px; filter: drop-shadow(1px 1px black); }
+    }
     strong { display: block; font: normal var(--small)/1.6 $font-headline; }
   }
   .browse {
