@@ -81,6 +81,18 @@
     ['Icons', '1412227', 'System-7-Symbole mit Pixelkonturen und eigenen Dokumenten. Ein Klick wählt aus, ein Doppelklick öffnet. Die Projektliste bleibt mit einem Klick bedienbar.', {
       'Schreibtisch': 'icons.png', 'Auswahl': 'selected.png', 'Dokumente': 'index.png',
     }],
+    ['FE', 'd157516', 'Frontend Development auf /FE. Drei Jahre Agenturerfahrung bei u+i interact und freiberufliche Webprojekte. Bette, ALCINA und Kolkhorst stehen an erster Stelle.', {
+      'Einstieg': 'FE-welcome.png', 'About me': 'FE-bio.png', 'Projektliste': 'FE-work.png',
+      'Bette': 'FE-bette.png', 'Alle Varianten · GIF': 'profiles.gif',
+    }],
+    ['SD', '71496f3', 'Software Development auf /SD. Agile Teamarbeit, Schnittstellen und Code-Reviews aus dem Beruf. C#, .NET und Java aus dem Studium. Die Hochschulprojekte tragen beschreibende Titel.', {
+      'Einstieg': 'SD-welcome.png', 'About me': 'SD-bio.png', 'Projektliste': 'SD-work.png',
+      'C# Backend': 'SD-dotnet.png', 'Alle Varianten · GIF': 'profiles.gif',
+    }],
+    ['GD', 'c9d047d', 'Game Development auf /GD. Das Godot-Spiel zeigt die Programmierung der Kampfmechanik. Es folgen das Unity-Portal und spielbasierte Blockly-Aufgaben.', {
+      'Einstieg': 'GD-welcome.png', 'About me': 'GD-bio.png', 'Projektliste': 'GD-work.png',
+      'Godot-Spiel': 'GD-godot.png', 'Alle Varianten · GIF': 'profiles.gif',
+    }],
   ]
   const find = selector => document.querySelector(selector)
   const key = 'macintosh-review-a356af7'
@@ -127,7 +139,7 @@
   }
   changes.forEach((_, i) => {
     const button = document.createElement('button')
-    button.onclick = () => show(i)
+    button.onclick = () => { location.hash = changes[i][0] }
     find('nav').append(button)
   })
   states.forEach((label, state) => {
@@ -148,6 +160,10 @@
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 5000)
   }
-  show(0)
+  function showLinkedReview() {
+    show(Math.max(0, changes.findIndex(([title]) => '#' + title === location.hash)))
+  }
+  window.addEventListener('hashchange', showLinkedReview)
+  showLinkedReview()
 </script>
 </html>
