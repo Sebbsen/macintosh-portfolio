@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Freigabe</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #427979; color: #141414; font: 16px/1.45 system-ui, sans-serif }
+  main { width: min(1120px, 96%); margin: 4vh auto; background: white; border: 2px solid; box-shadow: 4px 4px }
+  header { display: flex; justify-content: center; padding: 6px; border-bottom: 2px solid }
+  h1 { width: 100%; margin: 0; font-size: 17px; text-align: center; background: repeating-linear-gradient(#111 0 2px, white 2px 4px) }
+  h1 span { padding: 4px 14px; background: white }
+  h2 { font-size: 21px; margin: 8px 0 }
+  nav, footer, .choices { display: flex; gap: 6px; align-items: center; flex-wrap: wrap }
+  nav, footer { padding: 12px; background: #eee }
+  nav { border-bottom: 1px solid }
+  button, select, textarea { font: inherit; background: white; color: black; border: 1px solid; padding: 6px 10px }
+  button, select { cursor: pointer; font-size: 14px; min-height: 36px }
+  button:hover, button[aria-pressed=true] { background: black; color: white; border-color: black }
+  button:focus-visible, select:focus-visible { outline: 3px solid #1371d9 }
+  .content { display: grid; grid-template-columns: minmax(0, 1fr) 320px }
+  article { padding: 20px; border-left: 1px solid }
+  code { background: #eee; padding: 3px 6px }
+  figure { margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center }
+  select { width: 100%; max-width: 440px }
+  img { display: block; width: 100%; height: auto; max-height: 65vh; object-fit: contain }
+  textarea { display: block; width: 100%; height: 110px; margin-top: 6px; resize: vertical }
+  .choices { margin-block: 20px }
+  footer { border-top: 1px solid; justify-content: space-between }
+  small { display: block; color: #454545; font-size: 13px; margin-top: 14px }
+  @media(max-width: 800px) { .content { grid-template-columns: 1fr } article { border: 0; border-top: 1px solid } main { margin: 8px auto } }
+</style>
+<main>
+  <header><h1><span>Macintosh Portfolio · Freigabe</span></h1></header>
+  <nav aria-label="Änderungen"></nav>
+  <div class="content">
+    <figure>
+      <select aria-label="Ansicht"></select>
+      <a target="_blank" rel="noopener"><img alt=""></a>
+    </figure>
+    <article>
+      <code></code>
+      <h2></h2>
+      <p></p>
+      <div class="choices" role="group" aria-label="Bewertung"></div>
+      <label>Anmerkungen<textarea></textarea></label>
+      <small id="save">Die Auswahl bleibt in diesem Browser. Der Export enthält alle Entscheidungen. Git bleibt unverändert.</small>
+    </article>
+  </div>
+  <footer>
+    <span role="status"></span>
+    <button id="export">Entscheidungen als Markdown sichern</button>
+  </footer>
+</main>
+<script>
+  const cases = {
+    'Immersive Ruins': 'ruins', 'I Am NOT an Addict': 'godot', 'JOSS Fitness': 'joss',
+    'Bette': 'bette', 'ALCINA': 'alcina', 'Audi BKK': 'audi', 'Vokabel-App': 'words',
+    'Kolkhorst Brunnenbau': 'kolkhorst', 'Transportmulden Schwier': 'transport', 'TSV Varrel': 'varrel',
+  }
+  const changes = [
+    ['Projekte', '8d383f2', 'Zehn Fallstudien im Mac und ein externer Eintrag für Basche liefert. Sieben Projekte sind neu. Bitte vor der Veröffentlichung die Bildrechte prüfen. Das Spielbild zeigt einen frühen Stand.', {
+      'Rundgang · GIF': 'portfolio.gif', 'Übersicht': 'index.png',
+      ...Object.fromEntries(Object.entries(cases).map(([name, id]) => [name, 'case-' + id + '.png'])),
+    }],
+    ['Einstieg', 'e5bc47c', 'Das Startfenster zeigt drei ausgewählte Projekte und führt zur vollständigen Liste. Die To-do-Notiz und Platzhalter im Profil entfallen.', {
+      'Startfenster': 'home.png', 'Ganzer Mac': 'mac.png', 'Vorher': '00-before.png',
+    }],
+    ['Fokus', 'f2c429c', 'Focus vergrößert den Bildschirm und blendet das Gehäuse aus. Fenster und Inhalte bleiben geöffnet.', {
+      'Lesemodus': 'focus.png', 'Mit Gehäuse': 'mac.png',
+    }],
+    ['Suche', 'b397b96', 'Die Suche findet Namen, Technologien und Auftraggeber. Web und Vue ergeben vier Treffer. Die Filter bleiben beim Zurückgehen erhalten.', {
+      'Suchergebnis': 'filters.png', 'Alle Projekte': 'index.png',
+    }],
+    ['Fenster', 'a0f2b13', 'Titelleisten verschieben Fenster mit einem Umriss. Das Menü Window wechselt zwischen Fenstern. Die Menüs unterstützen Pfeiltasten und Escape.', {
+      'Verschieben · GIF': 'windows.gif', 'Fenstermenü': 'windows.png',
+    }],
+    ['Direktlinks', 'a356af7', 'Copy link kopiert eine Adresse zur aktuellen Fallstudie. Neuladen und die Navigation im Browser funktionieren auch ohne Server-Routing.', {
+      'Kopierbestätigung': 'share.png',
+    }],
+    ['Icons', '1412227', 'System-7-Symbole mit Pixelkonturen und eigenen Dokumenten. Ein Klick wählt aus, ein Doppelklick öffnet. Die Projektliste bleibt mit einem Klick bedienbar.', {
+      'Schreibtisch': 'icons.png', 'Auswahl': 'selected.png', 'Dokumente': 'index.png',
+    }],
+  ]
+  const find = selector => document.querySelector(selector)
+  const key = 'macintosh-review-a356af7'
+  const states = ['Offen', 'Freigabe', 'Ablehnen']
+  let saved = {}
+  let index = 0
+  try { saved = JSON.parse(localStorage.getItem(key)) || {} } catch {}
+  const votes = changes.map(([,id]) => saved[id] || { state: 0, note: '' })
+
+  function update() {
+    const count = votes.filter(v => v.state).length
+    find('[role=status]').textContent = count + ' von ' + votes.length + ' bewertet'
+    Array.from(find('nav').children).forEach((button, i) => {
+      button.textContent = ['', '✓ ', '× '][votes[i].state] + changes[i][0]
+      button.setAttribute('aria-pressed', i === index)
+    })
+    Array.from(find('.choices').children).forEach((button, i) => {
+      button.setAttribute('aria-pressed', i === votes[index].state)
+    })
+  }
+  function save() {
+    update()
+    try {
+      localStorage.setItem(key, JSON.stringify(Object.fromEntries(changes.map(([,id], i) => [id, votes[i]]))))
+    } catch {
+      find('#save').textContent = 'Browserspeicher gesperrt. Bitte vor dem Schließen als Markdown sichern.'
+    }
+  }
+  function preview() {
+    const select = find('select')
+    find('img').src = find('a').href = select.value
+    find('img').alt = select.selectedOptions[0].text
+  }
+  function show(i) {
+    index = i
+    const [title, id, description, media] = changes[i]
+    find('h2').textContent = title
+    find('code').textContent = id
+    find('p').textContent = description
+    find('textarea').value = votes[i].note
+    find('select').replaceChildren(...Object.entries(media).map(([label, path]) => new Option(label, path)))
+    preview()
+    update()
+  }
+  changes.forEach((_, i) => {
+    const button = document.createElement('button')
+    button.onclick = () => show(i)
+    find('nav').append(button)
+  })
+  states.forEach((label, state) => {
+    const button = document.createElement('button')
+    button.textContent = label
+    button.onclick = () => { votes[index].state = state; save() }
+    find('.choices').append(button)
+  })
+  find('select').onchange = preview
+  find('textarea').oninput = event => { votes[index].note = event.target.value; save() }
+  find('#export').onclick = () => {
+    const text = changes.map(([title, id], i) =>
+      '## ' + title + ' (' + id + ')\n\n' + states[votes[i].state] + '\n\n' + votes[i].note
+    ).join('\n\n')
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(new Blob([text], {type:'text/markdown;charset=utf-8'}))
+    link.download = 'portfolio-review.md'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+  }
+  show(0)
+</script>
+</html>
