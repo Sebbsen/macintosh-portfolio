@@ -1,4 +1,5 @@
-import { general, profileFor } from './profiles'
+import { general } from './profiles'
+import { resolveProfile } from './profilePreference'
 import ruins from './Work/images/ruins.webp'
 import godot from './Work/images/godot.webp'
 import joss from './Work/images/joss.webp'
@@ -113,7 +114,7 @@ const universityProjects: Project[] = [
 
 export const basche = { id: 'basche', name: 'Basche liefert', url: 'https://www.basche-liefert.de/' }
 
-export const profile = profileFor(location.pathname)
+export const profile = resolveProfile()
 export const specialized = profile !== general
 export const skills = profile.skills
 

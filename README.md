@@ -16,7 +16,11 @@ The built files will be in the dist directory.
 A nostalgic, interactive portfolio website inspired by the classic Macintosh UI. This project recreates the iconic look and feel of early Mac OS systems, featuring draggable windows, a menu bar, and a nostalgic retro design.
 ### Portfolio profiles
 
-The default portfolio lives at `/`. Each role has a separate entry point.
+Opening `/` restores the last profile used in this browser, defaulting to `/FE`. Query parameters and project hashes are preserved. Each explicit profile URL takes precedence.
+
+The preference is stored in local storage and a first-party cookie (one year, renewed on visit). Only the profile code and last visit time are stored. If the copies differ, the newer valid one wins. If neither store is available, direct links still work and `/` defaults to `/FE`.
+
+Open `/clean` to remove both copies and display `/FE` without immediately saving the default. Notes and review decisions are untouched.
 
 | Path | Emphasis |
 | --- | --- |

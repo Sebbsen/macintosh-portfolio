@@ -62,8 +62,3 @@ export const profiles: Record<string, Profile> = {
     },
   },
 }
-
-export function profileFor(pathname: string): Profile {
-  const match = /^\/([a-z]{2})(?:\/index\.html|\/)?$/i.exec(pathname)
-  return (match && profiles[match[1].toUpperCase()]) || general
-}

@@ -14,6 +14,7 @@ export default defineConfig({
       generateBundle(_, bundle) {
         const page = bundle['index.html']
         if (page?.type !== 'asset') this.error('Missing portfolio entry page')
+        this.emitFile({ type: 'asset', fileName: 'clean/index.html', source: page.source })
         for (const [path, profile] of Object.entries(profiles)) {
           const description = profile.about.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
           const source = String(page.source)
