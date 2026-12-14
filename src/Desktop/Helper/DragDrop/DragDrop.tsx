@@ -31,7 +31,7 @@ export const DragDrop = ({ desktopRef, innerComponent, defaultPosition, zIndex, 
         if (dragAreaFromTop && dragDropRef.current) {
             const mouseToDragelemnt = e.clientY - dragDropRef.current.getBoundingClientRect().top
 
-            if (mouseToDragelemnt > dragAreaFromTop) {
+            if (mouseToDragelemnt > Number(dragAreaFromTop) * desktopRef.current.getBoundingClientRect().width / desktopRef.current.offsetWidth) {
                 return
             }
         }
@@ -57,12 +57,13 @@ export const DragDrop = ({ desktopRef, innerComponent, defaultPosition, zIndex, 
         const MouseChangedX = mouseNewX - mouseOld.x
         const MouseChangedY = mouseNewY - mouseOld.y
         
-        const objNewX = position.x + MouseChangedX
-        const objNewY = position.y + MouseChangedY
+        const scale = desktopRef.current.getBoundingClientRect().width / desktopRef.current.offsetWidth
+        const objNewX = position.x + MouseChangedX / scale
+        const objNewY = position.y + MouseChangedY / scale
         
         setPosition({x:objNewX, y:objNewY})
 
-        handleOverflow(mouseNewX, mouseNewY)
+        handleOverflow(mouseNewX / scale, mouseNewY / scale)
     }
 
     const handleOverflow = (mouseNewX: number, mouseNewY: number) => {

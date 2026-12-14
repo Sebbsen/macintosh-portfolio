@@ -44,3 +44,30 @@
         &:hover span, &:focus-visible span { background: black; color: white; }
     }
 }
+
+.desktop--focus {
+    margin: 0;
+    box-shadow: 0 0 0 5px #0e1016, 0 0 0 6px #505364;
+    background: #61bbd4 url('../images/alpine-lake.png') center bottom / cover;
+    image-rendering: pixelated;
+    .shot img, .preview img { image-rendering: auto; }
+}
+
+.nav .focus-toggle {
+    height: 19px;
+    cursor: pointer;
+    padding-inline: 8px;
+    &::before {
+        content: '';
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 5px;
+        width: 10px;
+        height: 10px;
+        border: 1px solid;
+        mask: conic-gradient(black 0 0) center / 100% 100%,
+              conic-gradient(black 0 0) center / 40% 100% no-repeat,
+              conic-gradient(black 0 0) center / 100% 40% no-repeat;
+        mask-composite: subtract;
+    }
+}

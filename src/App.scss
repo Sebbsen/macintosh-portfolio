@@ -48,7 +48,10 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-position: center center;
+  --offset: max(0px, 396px - 50vh);
+  padding-top: calc(2 * var(--offset));
+  background-position: center calc(50% + var(--offset));
+  overflow: hidden;
   background-repeat: no-repeat;
   background-size: 3028px;
 }
@@ -56,7 +59,7 @@ body {
 .screen-overlay {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: calc(50% + var(--offset));
   width: 541px;
   transform: translate(-50%, -50%);
   margin-top: -177px;
@@ -101,4 +104,9 @@ hr {
   width: 100%;
   margin: 0;
   border-top: 1px dashed black;
+}
+.app:has(.desktop--focus) {
+  padding: 0;
+  background: #222633 !important;
+  .screen-overlay { display: none; }
 }

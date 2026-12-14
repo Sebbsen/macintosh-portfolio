@@ -7,7 +7,7 @@ import { DesktopProvider } from './DesktopContext'
 import { Desktop } from './Desktop/Desktop'
 import { MobileDesktop } from './Mobile/MobileDesktop'
 
-const compactScreen = window.matchMedia('(max-width: 900px), (pointer: coarse), (max-height: 714px) and (max-width: 1024px)')
+const compactScreen = window.matchMedia('(max-width: 900px), (max-height: 510px), (pointer: coarse), (max-height: 714px) and (max-width: 1024px)')
 
 function App() {
   const [compact, setCompact] = useState(compactScreen.matches)

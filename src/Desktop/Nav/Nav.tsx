@@ -16,10 +16,11 @@ import threeDWhite from '@/icons/3d-white-icon.svg';
 import { NavDropdownItem } from "./NavDropdownItem/NavDropdownItem";
 
 type NavProps = {
-    currentWindow: string
+    focus: boolean
+    toggleFocus: () => void
 }
 
-export const Nav = ({ currentWindow }: NavProps) => {
+export const Nav = ({ focus, toggleFocus }: NavProps) => {
     const {activeWindow, addWindow, openWindow, handleCloseWindow, resetDesktop} = useDesktopContext();
     const activeWindowId = activeWindow?.id
 
@@ -73,6 +74,9 @@ export const Nav = ({ currentWindow }: NavProps) => {
                 />
             </div>
             <div className="nav__section nav__section--right">
+                <button className="button nav__item focus-toggle" aria-pressed={focus} onClick={toggleFocus}>
+                    {focus ? 'Exit focus' : 'Focus'}
+                </button>
                 <button className="nav__item nav__item--icon button">
                     <img src={helpIcon} className="inactive" alt="help icon" />
                     <img src={helpWhiteIcon} className="active" alt="help icon" />

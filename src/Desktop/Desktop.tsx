@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import './Desktop.scss'
 import { Start } from '../Work/Start'
 import { Shortcuts } from './Shortcuts'
@@ -11,14 +11,27 @@ import { DragDrop } from "./Helper/DragDrop/DragDrop"
 import { AboutMeContent } from "./Windows/AboutMeContent/AboutMeContent";
 import { NoteContent } from "./Windows/NoteContet/NoteContet";
 
+function screenScale() {
+    return Math.min(2.5, (window.innerWidth - 64) / 498, (window.innerHeight - 64) / 364)
+}
+
 export const Desktop = () => {
+    const [focus, setFocus] = useState(false)
+    const [scale, setScale] = useState(screenScale)
+
+    useEffect(() => {
+        const resize = () => setScale(screenScale())
+        window.addEventListener('resize', resize)
+        return () => window.removeEventListener('resize', resize)
+    }, [])
     const desktopMainRef = useRef(null);
     const {windowsState, openWindow, handleActiveWindow, handleCloseWindow} = useDesktopContext();
 
     return (
-        <div className="desktop">
+        <div className={focus ? 'desktop desktop--focus' : 'desktop'}
+            style={focus ? { transform: 'scale(' + scale + ')' } : undefined}>
             <header className="desktop__header">
-                <Nav currentWindow="Note" />
+                <Nav focus={focus} toggleFocus={() => setFocus(!focus)} />
             </header>
             <main ref={desktopMainRef} className="desktop__main">
 
