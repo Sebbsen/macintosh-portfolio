@@ -26,7 +26,7 @@ export function Start({ select, about }: StartProps) {
             <span className="file-thumb"><ProjectIcon id={project.id} /></span>}
           <span>
             <strong>{project.name}</strong>
-            <span>{profile.captions[project.id] || [project.category, project.stack[0]].join(' · ')}</span>
+            <span>{profile.captions[project.id] || [project.category, project.stack[0]].join('; ')}</span>
           </span>
           <span aria-hidden="true">›</span>
         </button>

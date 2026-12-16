@@ -20,14 +20,14 @@ export const general: Profile = {
 export const profiles: Record<string, Profile> = {
   GD: {
     role: 'Game Developer',
-    headline: 'Gameplay programming · Godot & Unity',
+    headline: 'Gameplay programming; Godot & Unity',
     about: 'I build gameplay systems in Godot and prototype in Unity. In I Am NOT an Addict, I wrote the code that turns a roulette spin into damage, healing or shields. I also tested my AR portal with around 30 visitors at a Roman temple in Xanten.',
     skills: ['Godot', 'GDScript', 'Game design', 'Unity', 'C#', 'Prototyping', 'Quest 3', 'Spatial audio', 'Playtesting', 'Git', 'JavaScript', 'Blockly'],
     priority: ['godot', 'ruins', 'blockly', 'joss', 'python', 'dotnet'],
     captions: {
-      godot: 'Roulette combat · Godot',
-      ruins: 'Walk-through AR portal · Unity',
-      blockly: 'Coding puzzles · Player feedback',
+      godot: 'Roulette combat; Godot',
+      ruins: 'Walk-through AR portal; Unity',
+      blockly: 'Coding puzzles; Player feedback',
     },
     stories: {
       godot: 'In our roguelike, a spinning wheel resolves combat. I mapped the ball’s angle relative to the wheel to one of 37 pockets. The winning number determines damage, healing or shields.',
@@ -36,13 +36,13 @@ export const profiles: Record<string, Profile> = {
   },
   SD: {
     role: 'Software Developer',
-    headline: 'C# & .NET · Java · 3\u00a0years in agile teams',
+    headline: 'C# & .NET; Java; 3\u00a0years in agile teams',
     about: 'I spent three years in agile frontend teams at u+i interact, defining APIs with backend developers and reviewing code. At university I worked on a C#/.NET backend for two semesters. In Java I studied OOP, design patterns and parallel programming.',
     skills: ['C#', '.NET', 'Java', 'SQL', 'Python', 'Git', 'Docker', 'REST APIs', 'TypeScript', 'JavaScript', 'Dart', 'Unity'],
     priority: ['ruins', 'dotnet', 'python', 'joss', 'blockly', 'godot', 'words'],
     captions: {
-      ruins: 'AR prototype · C# & Unity',
-      dotnet: '.NET · Entity Framework',
+      ruins: 'AR prototype; C# & Unity',
+      dotnet: '.NET; Entity Framework',
       python: 'Automated solution checks',
     },
     stories: {
@@ -51,14 +51,14 @@ export const profiles: Record<string, Profile> = {
   },
   FE: {
     role: 'Frontend Developer',
-    headline: '3 years at u+i interact · Freelance web work',
+    headline: '3 years at u+i interact; Freelance web work',
     about: 'I spent three years at u+i interact building Vue components with designers and developers. I helped build Bette’s product configurator and integrated Vue into TYPO3 for Audi BKK. As a freelancer, I build websites with Vue and WordPress.',
     skills: ['Vue.js', 'JavaScript', 'React', 'HTML', 'CSS', 'Sass', 'Tailwind', 'WordPress', 'TYPO3', 'Contentful', 'GraphQL', 'Pimcore'],
     priority: ['bette', 'alcina', 'kolkhorst', 'audi', 'transport', 'varrel'],
     captions: {
-      bette: 'Product configurator · Vue.js',
-      alcina: 'Shop components · Vue.js',
-      kolkhorst: 'Freelance frontend · Vue.js',
+      bette: 'Product configurator; Vue.js',
+      alcina: 'Shop components; Vue.js',
+      kolkhorst: 'Freelance frontend; Vue.js',
     },
   },
 }

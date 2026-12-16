@@ -65,7 +65,7 @@ export function Work({ compact, project, select }: WorkProps) {
           alt={project.alt} compact={compact} />}
         <div className="story">
           <p>{project.story}</p>
-          <p className="stack">{project.stack.join(' · ')}</p>
+          <p className="stack">{project.stack.join('; ')}</p>
         </div>
         <footer>
           {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer">

@@ -45,7 +45,7 @@ export function ProjectIndex({ select, hidden }: { select: (project: Project) =>
             <ProjectIcon id={item.id} />
             <div>
               {item.name}
-              {results.length <= 8 && <small aria-hidden="true">{item.stack.join(' · ')}</small>}
+              {results.length <= 8 && <small aria-hidden="true">{item.stack.join('; ')}</small>}
             </div>
             <span aria-hidden="true">›</span>
           </button>

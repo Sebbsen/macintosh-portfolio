@@ -18,7 +18,7 @@ export default defineConfig({
         for (const [path, profile] of Object.entries(profiles)) {
           const description = profile.about.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
           const source = String(page.source)
-            .replace(/<title>.*?<\/title>/, '<title>Sebastian Gremm · ' + profile.role + '</title>')
+            .replace(/<title>.*?<\/title>/, '<title>Sebastian Gremm; ' + profile.role + '</title>')
             .replace(/<meta name="description" content="[^"]*"/, '<meta name="description" content="' + description + '"')
           this.emitFile({ type: 'asset', fileName: path + '/index.html', source })
         }

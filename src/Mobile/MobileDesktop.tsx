@@ -134,7 +134,7 @@ export function MobileDesktop() {
               <span>{name}</span>
             </button>
           ))}
-          <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+          <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub {opens in a new tab}">
             <MacIcon name="github" />
             <span>GitHub</span>
           </a>
